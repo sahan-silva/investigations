@@ -1,0 +1,3203 @@
+{
+ "meta": {
+  "title": "MH370 Inmarsat SATCOM dataset",
+  "created": "2026-12-05",
+  "units": {
+   "bto": "microseconds",
+   "bfo": "Hz",
+   "range": "km"
+  },
+  "derived_fields_note": "Fields prefixed 'derived_' and any value marked DERIVED were computed for this dataset (c=299792.458 km/s, ATSB bias, Perth ECEF, satellite position by cubic Hermite interpolation of ATSB Table 3); they are not published values. Arc central angle / elevation use a spherical Earth (R=6371 km) at 10.668 km altitude and are approximate.",
+  "timestamp_note": "utc = GES log receive time (ms). ATSB/Inmarsat tables round to the second (often +0.1..1 s); DSTG Table 10.1 truncates (e.g. 19:41:02)."
+ },
+ "constants": {
+  "bto_bias_us": {
+   "value": -495679,
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G Table 2; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Table 3 (mean of 17 KLIA ground BTOs 16:00-16:30)",
+   "formula": "R_sat-aircraft = c*(BTO - bias)/2 - R_sat-GES"
+  },
+  "dstg_bto_model": {
+   "T_nom_us": 499962,
+   "T_channel_R1200_us": -4283,
+   "note": "DSTG eq 5.3: BTO = T - T_nom + T_channel - T_anomaly. Numerically T_nom - 4283 = 495679 matches ATSB bias only if the channel term enters with opposite sign to the printed equation; treat ATSB form as authoritative",
+   "source": "Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1"
+  },
+  "logon_request_offset_us": {
+   "value": 4600,
+   "applies_to": "R600 Log-on Request at 18:25:27 and 00:19:29 (subtract)",
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X s3.3; ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat)"
+  },
+  "anomaly_offset_us": {
+   "value": 7820,
+   "applies_to": "anomalous R1200 Log-on Ack (18:25:34, 00:19:37): subtract N*7820; ~128 Hz clock period 7812.5",
+   "source": "ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat); Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1 s5.2"
+  },
+  "bto_sigma_us": {
+   "R1200": 29,
+   "R600": 62,
+   "anomalous_R1200": 43,
+   "dstg_table10_1_R600": 63,
+   "atsb_2014_analysisA": 26,
+   "source": "Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1; ATSB 2014 (Analysis A 26 us)"
+  },
+  "bfo_bias_hz": {
+   "values": {
+    "Inmarsat/Ashton 2015 Table 5": 150,
+    "ATSB 2014 Tables 5/6 (rev 13-18 Aug 2014)": 152.5,
+    "ATSB 2014 Analysis A prior": "uniform 147-152",
+    "DSTG tarmac value (prior mean, sd 25 Hz)": 150
+   },
+   "note": "150 Hz is the canonical tarmac calibration; 152.5 appears in ATSB revised worked example"
+  },
+  "bfo_sigma_hz": {
+   "DSTG_model": 7,
+   "DSTG_empirical_inflight": 4.3,
+   "Inmarsat_validation": "+/-7",
+   "ATSB_2014_analysisA": 5
+  },
+  "frequencies_MHz": {
+   "uplink_L": 1646.6525,
+   "downlink_C": 3615.1525,
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X"
+  },
+  "aes_compensation": {
+   "desc": "SDU pre-compensates uplink Doppler using own lat/lon, ground speed and track, assuming zero altitude, zero vertical speed and a stationary satellite at nominal 64.5E, 0N; DSTG: satellite altitude used in the compensation is 422 km above nominal 35788.12 km (i.e. 36210.12 km)",
+   "source": "Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1 eq 5.9; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X"
+  },
+  "bfo_equation": "BFO = dF_up + dF_down + df_comp + df_sat + df_AFC + df_bias",
+  "satellite": {
+   "name": "Inmarsat-3 F1 (IOR)",
+   "nominal_lon_E": 64.5,
+   "nominal_lat": 0.0,
+   "nominal_alt_km": 35788.122,
+   "inclination_deg_approx": 1.64,
+   "inclination_note": "derived: asin(z_max/|r|) with z_max=1206.3 km at 19:40; sub-satellite lat peaked ~1.63N (Ashton Fig 8)",
+   "eclipse_utc": "19:19-20:26",
+   "source": "Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Fig 8; ATSB 2014"
+  },
+  "sub_satellite_points": {
+   "source": "Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Fig 8",
+   "values": [
+    [
+     "16:41",
+     1.17,
+     64.525
+    ],
+    [
+     "18:22",
+     1.55,
+     64.516
+    ],
+    [
+     "19:41",
+     1.63,
+     64.508
+    ],
+    [
+     "20:41",
+     1.57,
+     64.5
+    ],
+    [
+     "21:41",
+     1.4,
+     64.493
+    ],
+    [
+     "22:41",
+     1.13,
+     64.487
+    ],
+    [
+     "00:19",
+     0.53,
+     64.475
+    ]
+   ],
+   "cols": [
+    "utc",
+    "lat_N",
+    "lon_E"
+   ]
+  },
+  "perth_ges": {
+   "ecef_km": [
+    -2368.8,
+    4881.1,
+    -3342.0
+   ],
+   "lat": -31.8042,
+   "lon": 115.8873,
+   "alt_m": "~0 (ECEF given to 0.1 km so altitude undetermined to ~+/-100 m)",
+   "lat_lon_note": "derived from published ECEF via WGS-84; sources print -31.8, 115.9",
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G Table 1; Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Table 2"
+  },
+  "klia_aes_calibration": {
+   "ecef_km": [
+    -1293.0,
+    6238.3,
+    303.5
+   ],
+   "lat": 2.7458,
+   "lon": 101.7098,
+   "table5_lat_lon": [
+    2.75,
+    101.71
+   ],
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G Table 1 / Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 2,5"
+  },
+  "dfsat_plus_dfafc_hz": {
+   "source": "ATSB AE-2014-054 Definition of Underwater Search Areas (26 Jun 2014, rev 18 Aug 2014) App.G Table 4 (Inmarsat Burum pilot measurement)",
+   "values": [
+    [
+     "16:30:00",
+     29.1
+    ],
+    [
+     "16:42:00",
+     27.6
+    ],
+    [
+     "16:55:00",
+     25.8
+    ],
+    [
+     "17:07:00",
+     24.1
+    ],
+    [
+     "18:25:00",
+     10.7
+    ],
+    [
+     "19:41:00",
+     -0.5
+    ],
+    [
+     "20:41:00",
+     -1.5
+    ],
+    [
+     "21:41:00",
+     -18.0
+    ],
+    [
+     "22:41:00",
+     -28.5
+    ],
+    [
+     "00:11:00",
+     -37.7
+    ],
+    [
+     "00:19:00",
+     -37.8
+    ]
+   ],
+   "ashton_table9_rounded": [
+    [
+     "16:30",
+     29
+    ],
+    [
+     "16:42",
+     27
+    ],
+    [
+     "16:55",
+     26
+    ],
+    [
+     "17:07",
+     24
+    ],
+    [
+     "18:25",
+     11
+    ],
+    [
+     "18:40",
+     8
+    ],
+    [
+     "19:41",
+     -1
+    ],
+    [
+     "20:41",
+     -1
+    ],
+    [
+     "21:41",
+     -18
+    ],
+    [
+     "22:41",
+     -29
+    ],
+    [
+     "23:14",
+     -33
+    ],
+    [
+     "00:11",
+     -38
+    ],
+    [
+     "00:19",
+     -38
+    ]
+   ]
+  },
+  "bfo_calibration_1630": {
+   "lat": 2.75,
+   "lon": 101.71,
+   "gs": 0,
+   "comp": 0,
+   "uplink_doppler": -6,
+   "sat_and_AFC": 29,
+   "downlink_doppler": -85,
+   "bfo_measured": 88,
+   "bias": 150,
+   "source": "Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Table 5"
+  },
+  "last_radar": {
+   "utc": "2014-03-07T18:22:12Z",
+   "official_description": "10 nm after waypoint MEKAR on airway N571 (RMAF military radar); ~195 nm from Butterworth, hdg 285, 29,500 ft, 516 kt (radar alt/speed unreliable per SIR)",
+   "mekar": [
+    6.5,
+    96.5
+   ],
+   "approx_lat_lon": [
+    6.57,
+    96.35
+   ],
+   "approx_note": "DERIVED: 10 NM from MEKAR along ~296T; community analyses use ~6.6N 96.3E. No official lat/lon published. DSTG did not use this point; prior starts at 18:01:49 (~5.62N 99.05E, ~519 kt, 289.5T per Iannello reading of DSTG)",
+   "source": "Malaysian SIR 2018 s1.1.3(1); ATSB 2017 Operational Search final report; DSTG 2016 Ch.4"
+  },
+  "fuel": {
+   "departure_kg": 49100,
+   "acars_17_06_43": {
+    "fuel_remaining_kg": 43800,
+    "alt_ft": 35004,
+    "mach": 0.821
+   },
+   "source": "Malaysian Factual Information (Mar 2015)/SIR 2018; ATSB Flight Path Analysis Update Oct 2014 (via secondary quotes)",
+   "atsb_boeing": [
+    "Boeing range limit: realistic speeds/alts in radar section to give conservative fuel at 18:22; turn south modelled at 18:28; constant altitude 18:28-end; arc times met; historic engine efficiency values; wind modelled; MRC cost index 0 for max range",
+    "Analysis interval 18:28 -> flame-out 00:17 (5.8 h); FL350+ constant altitude sufficient to reach DSTG region",
+    "Flight-plan CI 52 at constant altitude: ~M0.83 decreasing below M0.80 as weight falls - range consistent",
+    "Right engine flamed out first (~00:05 est); left up to 15 min later (~00:17:30); APU ~30 lb usable fuel after left flame-out; SDU log-on ~60 s after power"
+   ],
+   "atsb_boeing_source": "ATSB Definition of Underwater Search Areas 3 Dec 2015, pp 8-17",
+   "engines": "2 x Rolls-Royce Trent 892 (B777-200ER 9M-MRO)",
+   "pda_note": "Fuel performance factor/PDA 1.5% from leaked operational flight plan; SIR: right engine ~1.5% more fuel/h than left (secondary: Iannello/Godfrey 2020 discussion) - not primary-verified here"
+  }
+ },
+ "key_measurements": [
+  {
+   "utc": "2014-03-07T16:42:31.906Z",
+   "utc_atsb_table": "16:42:32",
+   "bto_us": 14900,
+   "bto_corrected_us": 14900,
+   "bfo_hz": 125,
+   "msg": "0x62 Ack User Data (R1200) - takeoff",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "ATSB/Inmarsat list BFO 125 & BTO 14900 under 16:42:32; log row 16:42:31.906 has 125/14900, 16:42:32.906 Access Request has 127/14900",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37292.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.123,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:55:53.407Z",
+   "utc_atsb_table": "16:55:53",
+   "bto_us": 15240,
+   "bto_corrected_us": 15240,
+   "bfo_hz": 159,
+   "msg": "0x22 Access Request (R1200) - climb",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "BFO affected by climb (vertical speed not compensated)",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37338.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.71,
+   "derived_elevation_deg_approx": 46.29
+  },
+  {
+   "utc": "2014-03-07T17:07:19.407Z",
+   "utc_atsb_table": "17:07:19",
+   "bto_us": 15660,
+   "bto_corrected_us": 15660,
+   "bfo_hz": 132,
+   "msg": "0x22 Access Request (R1200) - cruise, last ACARS",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "BFO calibration point (Tables 5/6 ATSB, 7/8 Ashton)",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37397.2,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.459,
+   "derived_elevation_deg_approx": 45.45
+  },
+  {
+   "utc": "2014-03-07T18:25:27.421Z",
+   "utc_atsb_table": "18:25:27",
+   "bto_us": 17120,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 142,
+   "msg": "0x10 Log-on Request (R600) - 1st arc",
+   "bto_usable": true,
+   "bfo_usable": "disputed",
+   "notes": "BTO corrected -4600 us (ATSB/Inmarsat). Inmarsat used BFO 142; DSTG treats 18:25 BFOs as unusable (SDU oscillator warm-up)",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36905.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.634,
+   "derived_elevation_deg_approx": 53.16
+  },
+  {
+   "utc": "2014-03-07T18:25:34.461Z",
+   "utc_atsb_table": "18:25:34",
+   "bto_us": 51700,
+   "bto_corrected_us": 12600,
+   "bfo_hz": 273,
+   "msg": "0x15 Log-on/Log-off Ack (R1200) anomalous",
+   "bto_usable": false,
+   "bfo_usable": false,
+   "notes": "ATSB/Inmarsat: ignore. DSTG: usable BTO after -N*7820 (N=5 -> 12600, value derived here), sigma 43 us",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36917.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.813,
+   "derived_elevation_deg_approx": 52.96
+  },
+  {
+   "utc": "2014-03-07T18:27:03.905Z",
+   "utc_atsb_table": "18:27:04",
+   "bto_us": 12560,
+   "bto_corrected_us": 12560,
+   "bfo_hz": 176,
+   "msg": "Eleven Octet User Data (R1200), IFE",
+   "bto_usable": true,
+   "bfo_usable": false,
+   "notes": "BFO in warm-up transient",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36911.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.718,
+   "derived_elevation_deg_approx": 53.07
+  },
+  {
+   "utc": "2014-03-07T18:27:04.405Z",
+   "utc_atsb_table": "18:27:04",
+   "bto_us": 12520,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 175,
+   "msg": "Four Octet User Data (R1200), IFE",
+   "bto_usable": true,
+   "bfo_usable": false,
+   "notes": "BFO in warm-up transient",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36905.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.629,
+   "derived_elevation_deg_approx": 53.17
+  },
+  {
+   "utc": "2014-03-07T18:27:08.404Z",
+   "utc_atsb_table": "18:27:08",
+   "bto_us": 12520,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 172,
+   "msg": "0x62 Ack User Data (R1200)",
+   "bto_usable": true,
+   "bfo_usable": false,
+   "notes": "BFO in warm-up transient",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36905.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.628,
+   "derived_elevation_deg_approx": 53.17
+  },
+  {
+   "utc": "2014-03-07T18:28:05.904Z",
+   "utc_atsb_table": "18:28:06",
+   "bto_us": 12500,
+   "bto_corrected_us": 12500,
+   "bfo_hz": 144,
+   "msg": "0x22 Access Request (R1200)",
+   "bto_usable": true,
+   "bfo_usable": "disputed",
+   "notes": "DSTG uses BTO+BFO (sigma 29 us); Ashton/Inmarsat 'prudent to discount' 18:25:34-18:28:15",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36901.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.581,
+   "derived_elevation_deg_approx": 53.22
+  },
+  {
+   "utc": "2014-03-07T18:28:14.904Z",
+   "utc_atsb_table": "18:28:15",
+   "bto_us": 12480,
+   "bto_corrected_us": 12480,
+   "bfo_hz": 143,
+   "msg": "0x62 Ack User Data (R1200)",
+   "bto_usable": true,
+   "bfo_usable": "disputed",
+   "notes": "as above",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36898.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.535,
+   "derived_elevation_deg_approx": 53.27
+  },
+  {
+   "utc": "2014-03-07T18:39:55Z",
+   "utc_atsb_table": "18:39:58",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "C-channel unanswered call 18:39:53-18:40:56",
+   "bto_usable": false,
+   "bfo_usable": true,
+   "notes": "BFO = mean of 51 C-channel RX values 86-90 Hz (87.8 from log; Inmarsat quotes 88). DSTG time tag 18:39:55",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1"
+  },
+  {
+   "utc": "2014-03-07T19:41:02.906Z",
+   "utc_atsb_table": "19:41:03",
+   "bto_us": 11500,
+   "bto_corrected_us": 11500,
+   "bfo_hz": 111,
+   "msg": "0x15 Log-on/Log-off Ack (R1200) - 2nd arc; GES LOI sent 19:41:00.910",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "satellite eclipse 19:19-20:26 affects dfsat",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36745.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 29.144,
+   "derived_elevation_deg_approx": 56.0
+  },
+  {
+   "utc": "2014-03-07T20:41:04.904Z",
+   "utc_atsb_table": "20:41:05",
+   "bto_us": 11740,
+   "bto_corrected_us": 11740,
+   "bfo_hz": 141,
+   "msg": "0x15 Ack (R1200) - 3rd arc; LOI 20:41:02.907",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36786.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 29.803,
+   "derived_elevation_deg_approx": 55.25
+  },
+  {
+   "utc": "2014-03-07T21:41:26.905Z",
+   "utc_atsb_table": "21:41:27",
+   "bto_us": 12780,
+   "bto_corrected_us": 12780,
+   "bfo_hz": 168,
+   "msg": "0x15 Ack (R1200) - 4th arc; LOI 21:41:24.907",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 36954.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 32.406,
+   "derived_elevation_deg_approx": 52.28
+  },
+  {
+   "utc": "2014-03-07T22:41:21.906Z",
+   "utc_atsb_table": "22:41:22",
+   "bto_us": 14540,
+   "bto_corrected_us": 14540,
+   "bfo_hz": 204,
+   "msg": "0x15 Ack (R1200) - 5th arc; LOI 22:41:19.907",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37238.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 36.425,
+   "derived_elevation_deg_approx": 47.73
+  },
+  {
+   "utc": "2014-03-07T23:14:02Z",
+   "utc_atsb_table": "23:14:03",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 217,
+   "msg": "C-channel unanswered call 23:14:00.9-23:15:02",
+   "bto_usable": false,
+   "bfo_usable": true,
+   "notes": "BFO = mean of 29 values 216-222 Hz (217.3 from log). DSTG time tag 23:15:02",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1"
+  },
+  {
+   "utc": "2014-03-08T00:10:59.928Z",
+   "utc_atsb_table": "00:11:00",
+   "bto_us": 18040,
+   "bto_corrected_us": 18040,
+   "bfo_hz": 252,
+   "msg": "0x15 Ack (R1200) - 6th arc; LOI 00:10:58.000",
+   "bto_usable": true,
+   "bfo_usable": true,
+   "notes": "",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37803.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 43.546,
+   "derived_elevation_deg_approx": 39.77
+  },
+  {
+   "utc": "2014-03-08T00:19:29.416Z",
+   "utc_atsb_table": "00:19:29",
+   "bto_us": 23000,
+   "bto_corrected_us": 18400,
+   "bfo_hz": 182,
+   "msg": "0x10 Log-on Request (R600) - 7th arc",
+   "bto_usable": true,
+   "bfo_usable": "disputed",
+   "notes": "BTO corrected -4600 us. BFO 182 deemed unusable by DSTG/ATSB-2015 (transient); used by some to infer descent",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37862.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 44.232,
+   "derived_elevation_deg_approx": 39.02
+  },
+  {
+   "utc": "2014-03-08T00:19:37.443Z",
+   "utc_atsb_table": "00:19:37",
+   "bto_us": 49660,
+   "bto_corrected_us": 18380,
+   "bfo_hz": -2,
+   "msg": "0x15 Log-on/Log-off Ack (R1200) anomalous - last transmission",
+   "bto_usable": false,
+   "bfo_usable": "disputed",
+   "notes": "ATSB: ignore BTO. DSTG: -N*7820 (N=4 -> 18380, derived here), sigma 43 us. BFO -2 Hz unusable for steady state",
+   "source": "Inmarsat SU log released by Malaysia DCA 27 May 2014 (47 pp); cross-checked vs ATSB Definition of Underwater Search Areas 3 Dec 2015, App.A Fig.10 (source: Inmarsat), Ashton et al. 2015 J.Nav 68:1-22 doi:10.1017/S037346331400068X Tables 1/6, Davey et al. 2016 'Bayesian Methods in the Search for MH370' (DSTG, Springer OA) Ch.5, Table 10.1",
+   "derived_sat_aircraft_range_km": 37859.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 44.198,
+   "derived_elevation_deg_approx": 39.05
+  }
+ ],
+ "log_records": [
+  {
+   "utc": "2014-03-07T16:00:13.406Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 103,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37299.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.248,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:00:13.906Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-P10500-0-3859",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T16:00:17.430Z",
+   "bto_us": 14740,
+   "bto_corrected_us": 14740,
+   "bfo_hz": 103,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37287.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.09,
+   "derived_elevation_deg_approx": 46.99
+  },
+  {
+   "utc": "2014-03-07T16:00:17.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 103,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37293.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.169,
+   "derived_elevation_deg_approx": 46.9
+  },
+  {
+   "utc": "2014-03-07T16:00:18.406Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 103,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37299.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.248,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:00:22.906Z",
+   "bto_us": 14740,
+   "bto_corrected_us": 14740,
+   "bfo_hz": 104,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37287.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.09,
+   "derived_elevation_deg_approx": 46.99
+  },
+  {
+   "utc": "2014-03-07T16:00:23.407Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 103,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.247,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:00:32.406Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 85,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.246,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:01:16.406Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 86,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.241,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:01:16.906Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 86,
+   "msg": "Four Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.241,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:01:19.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 87,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.162,
+   "derived_elevation_deg_approx": 46.91
+  },
+  {
+   "utc": "2014-03-07T16:01:20.906Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 87,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.201,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:01:28.906Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 86,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.2,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:06:34.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 88,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37290.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.125,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:06:35.406Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 88,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37302.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.282,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:06:35.907Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 88,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37293.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.164,
+   "derived_elevation_deg_approx": 46.9
+  },
+  {
+   "utc": "2014-03-07T16:06:36.407Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 88,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37296.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.203,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:06:40.907Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 87,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37296.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.203,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:06:41.409Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 87,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37296.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.203,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:06:41.906Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 87,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37293.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.163,
+   "derived_elevation_deg_approx": 46.9
+  },
+  {
+   "utc": "2014-03-07T16:06:42.406Z",
+   "bto_us": 14880,
+   "bto_corrected_us": 14880,
+   "bfo_hz": 87,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37305.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.32,
+   "derived_elevation_deg_approx": 46.73
+  },
+  {
+   "utc": "2014-03-07T16:06:46.416Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 90,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37299.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.241,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:06:46.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 86,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37290.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.123,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:06:47.406Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 88,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37299.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.241,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:06:47.907Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 87,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37293.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.162,
+   "derived_elevation_deg_approx": 46.9
+  },
+  {
+   "utc": "2014-03-07T16:06:50.905Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 87,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-P10500-0-3859",
+   "channel_type": "P-Channel RX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": []
+  },
+  {
+   "utc": "2014-03-07T16:06:53.406Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 87,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37302.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.28,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:06:53.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 88,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37290.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.122,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:06:54.407Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 88,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37301.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.28,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:06:58.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 89,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37289.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.122,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:06:59.406Z",
+   "bto_us": 14900,
+   "bto_corrected_us": 14900,
+   "bfo_hz": 89,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37307.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.358,
+   "derived_elevation_deg_approx": 46.68
+  },
+  {
+   "utc": "2014-03-07T16:06:59.906Z",
+   "bto_us": 14780,
+   "bto_corrected_us": 14780,
+   "bfo_hz": 89,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37289.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.122,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:07:00.407Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 89,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37301.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.279,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:07:11.406Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 88,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37301.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.278,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:07:11.906Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 87,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.238,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:07:15.907Z",
+   "bto_us": 14820,
+   "bto_corrected_us": 14820,
+   "bfo_hz": 84,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.199,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:07:18.405Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-P10500-0-3859",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.238,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:07:20.407Z",
+   "bto_us": 14800,
+   "bto_corrected_us": 14800,
+   "bfo_hz": 84,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.159,
+   "derived_elevation_deg_approx": 46.91
+  },
+  {
+   "utc": "2014-03-07T16:07:20.907Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.237,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:07:21.408Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.237,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:07:21.908Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "Eight Octet User Data",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.237,
+   "derived_elevation_deg_approx": 46.82
+  },
+  {
+   "utc": "2014-03-07T16:09:37.407Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37297.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.221,
+   "derived_elevation_deg_approx": 46.84
+  },
+  {
+   "utc": "2014-03-07T16:09:46.907Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 85,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37297.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.22,
+   "derived_elevation_deg_approx": 46.84
+  },
+  {
+   "utc": "2014-03-07T16:11:03.907Z",
+   "bto_us": 14840,
+   "bto_corrected_us": 14840,
+   "bfo_hz": 84,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37297.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.212,
+   "derived_elevation_deg_approx": 46.85
+  },
+  {
+   "utc": "2014-03-07T16:11:13.408Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 84,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37300.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.25,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:27:59.407Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 88,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37301.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.255,
+   "derived_elevation_deg_approx": 46.8
+  },
+  {
+   "utc": "2014-03-07T16:28:13.905Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 85,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-P10500-0-3859",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.135,
+   "derived_elevation_deg_approx": 46.93
+  },
+  {
+   "utc": "2014-03-07T16:29:17.407Z",
+   "bto_us": 14860,
+   "bto_corrected_us": 14860,
+   "bfo_hz": 95,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36E3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 11,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.128,
+   "derived_elevation_deg_approx": 46.94
+  },
+  {
+   "utc": "2014-03-07T16:29:41.907Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 96,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36D3",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37300.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.244,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:29:49.907Z",
+   "bto_us": 14940,
+   "bto_corrected_us": 14940,
+   "bfo_hz": 87,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37303.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.282,
+   "derived_elevation_deg_approx": 46.77
+  },
+  {
+   "utc": "2014-03-07T16:29:52.406Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 89,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37300.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.242,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:41:52.907Z",
+   "bto_us": 14940,
+   "bto_corrected_us": 14940,
+   "bfo_hz": 141,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37298.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.206,
+   "derived_elevation_deg_approx": 46.86
+  },
+  {
+   "utc": "2014-03-07T16:42:04.408Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 146,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.166,
+   "derived_elevation_deg_approx": 46.9
+  },
+  {
+   "utc": "2014-03-07T16:42:17.406Z",
+   "bto_us": 14960,
+   "bto_corrected_us": 14960,
+   "bfo_hz": 160,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37301.8,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.243,
+   "derived_elevation_deg_approx": 46.81
+  },
+  {
+   "utc": "2014-03-07T16:42:31.906Z",
+   "bto_us": 14900,
+   "bto_corrected_us": 14900,
+   "bfo_hz": 125,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.123,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:42:32.906Z",
+   "bto_us": 14900,
+   "bto_corrected_us": 14900,
+   "bfo_hz": 127,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.123,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:42:47.907Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 123,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.161,
+   "derived_elevation_deg_approx": 46.91
+  },
+  {
+   "utc": "2014-03-07T16:42:48.406Z",
+   "bto_us": 14900,
+   "bto_corrected_us": 14900,
+   "bfo_hz": 123,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37292.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.122,
+   "derived_elevation_deg_approx": 46.95
+  },
+  {
+   "utc": "2014-03-07T16:43:12.407Z",
+   "bto_us": 14920,
+   "bto_corrected_us": 14920,
+   "bfo_hz": 126,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37295.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.159,
+   "derived_elevation_deg_approx": 46.91
+  },
+  {
+   "utc": "2014-03-07T16:55:23.907Z",
+   "bto_us": 15200,
+   "bto_corrected_us": 15200,
+   "bfo_hz": 156,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37332.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.635,
+   "derived_elevation_deg_approx": 46.37
+  },
+  {
+   "utc": "2014-03-07T16:55:37.907Z",
+   "bto_us": 15200,
+   "bto_corrected_us": 15200,
+   "bfo_hz": 156,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37332.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.634,
+   "derived_elevation_deg_approx": 46.38
+  },
+  {
+   "utc": "2014-03-07T16:55:38.407Z",
+   "bto_us": 15220,
+   "bto_corrected_us": 15220,
+   "bfo_hz": 155,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37335.5,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.672,
+   "derived_elevation_deg_approx": 46.33
+  },
+  {
+   "utc": "2014-03-07T16:55:52.907Z",
+   "bto_us": 15200,
+   "bto_corrected_us": 15200,
+   "bfo_hz": 159,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37332.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.632,
+   "derived_elevation_deg_approx": 46.38
+  },
+  {
+   "utc": "2014-03-07T16:55:53.407Z",
+   "bto_us": 15240,
+   "bto_corrected_us": 15240,
+   "bfo_hz": 159,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37338.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.71,
+   "derived_elevation_deg_approx": 46.29
+  },
+  {
+   "utc": "2014-03-07T16:56:07.906Z",
+   "bto_us": 15220,
+   "bto_corrected_us": 15220,
+   "bfo_hz": 158,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37335.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.67,
+   "derived_elevation_deg_approx": 46.33
+  },
+  {
+   "utc": "2014-03-07T16:56:08.407Z",
+   "bto_us": 15200,
+   "bto_corrected_us": 15200,
+   "bfo_hz": 158,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37332.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.631,
+   "derived_elevation_deg_approx": 46.38
+  },
+  {
+   "utc": "2014-03-07T16:56:17.407Z",
+   "bto_us": 15240,
+   "bto_corrected_us": 15240,
+   "bfo_hz": 156,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37338.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 37.708,
+   "derived_elevation_deg_approx": 46.29
+  },
+  {
+   "utc": "2014-03-07T17:06:49.406Z",
+   "bto_us": 15600,
+   "bto_corrected_us": 15600,
+   "bfo_hz": 129,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37388.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.347,
+   "derived_elevation_deg_approx": 45.57
+  },
+  {
+   "utc": "2014-03-07T17:07:03.907Z",
+   "bto_us": 15600,
+   "bto_corrected_us": 15600,
+   "bfo_hz": 130,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37388.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.345,
+   "derived_elevation_deg_approx": 45.58
+  },
+  {
+   "utc": "2014-03-07T17:07:04.406Z",
+   "bto_us": 15620,
+   "bto_corrected_us": 15620,
+   "bfo_hz": 131,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37391.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.384,
+   "derived_elevation_deg_approx": 45.53
+  },
+  {
+   "utc": "2014-03-07T17:07:18.906Z",
+   "bto_us": 15600,
+   "bto_corrected_us": 15600,
+   "bfo_hz": 132,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37388.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.344,
+   "derived_elevation_deg_approx": 45.58
+  },
+  {
+   "utc": "2014-03-07T17:07:19.407Z",
+   "bto_us": 15660,
+   "bto_corrected_us": 15660,
+   "bfo_hz": 132,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37397.2,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.459,
+   "derived_elevation_deg_approx": 45.45
+  },
+  {
+   "utc": "2014-03-07T17:07:33.907Z",
+   "bto_us": 15620,
+   "bto_corrected_us": 15620,
+   "bfo_hz": 130,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37391.2,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.381,
+   "derived_elevation_deg_approx": 45.54
+  },
+  {
+   "utc": "2014-03-07T17:07:34.427Z",
+   "bto_us": 15620,
+   "bto_corrected_us": 15620,
+   "bfo_hz": 132,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37391.2,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.381,
+   "derived_elevation_deg_approx": 45.54
+  },
+  {
+   "utc": "2014-03-07T17:07:48.907Z",
+   "bto_us": 15620,
+   "bto_corrected_us": 15620,
+   "bfo_hz": 131,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37391.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 38.38,
+   "derived_elevation_deg_approx": 45.54
+  },
+  {
+   "utc": "2014-03-07T18:25:27.421Z",
+   "bto_us": 17120,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 142,
+   "msg": "0x10 - Log-on Request (ISU)/Log-on Flight Information (SSU)",
+   "channel": "IOR-R600-0-36E1",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 8,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "bto_correction": "-4600 us fixed Log-on Request offset (Inmarsat/ATSB)",
+   "derived_sat_aircraft_range_km": 36905.4,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.634,
+   "derived_elevation_deg_approx": 53.16
+  },
+  {
+   "utc": "2014-03-07T18:25:28.852Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x11 - Log-on Confirm",
+   "channel": "IOR-P600-0-36FC",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:25:34.461Z",
+   "bto_us": 51700,
+   "bto_corrected_us": 12600,
+   "bfo_hz": 273,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "bto_correction": "DERIVED: -N*7820 us with N=5 (DSTG anomaly model; corrected value not printed by DSTG)",
+   "derived_sat_aircraft_range_km": 36917.3,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.813,
+   "derived_elevation_deg_approx": 52.96
+  },
+  {
+   "utc": "2014-03-07T18:25:35.408Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:27:03.905Z",
+   "bto_us": 12560,
+   "bto_corrected_us": 12560,
+   "bfo_hz": 176,
+   "msg": "Eleven Octet User Data",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36911.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.718,
+   "derived_elevation_deg_approx": 53.07
+  },
+  {
+   "utc": "2014-03-07T18:27:04.405Z",
+   "bto_us": 12520,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 175,
+   "msg": "Four Octet User Data",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36905.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.629,
+   "derived_elevation_deg_approx": 53.17
+  },
+  {
+   "utc": "2014-03-07T18:27:08.404Z",
+   "bto_us": 12520,
+   "bto_corrected_us": 12520,
+   "bfo_hz": 172,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36905.1,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.628,
+   "derived_elevation_deg_approx": 53.17
+  },
+  {
+   "utc": "2014-03-07T18:28:05.904Z",
+   "bto_us": 12500,
+   "bto_corrected_us": 12500,
+   "bfo_hz": 144,
+   "msg": "0x22 - Access Request (R/T-Channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36901.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.581,
+   "derived_elevation_deg_approx": 53.22
+  },
+  {
+   "utc": "2014-03-07T18:28:14.904Z",
+   "bto_us": 12480,
+   "bto_corrected_us": 12480,
+   "bfo_hz": 143,
+   "msg": "0x62 - Acknowledge User Data (R-channel)",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36898.9,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 31.535,
+   "derived_elevation_deg_approx": 53.27
+  },
+  {
+   "utc": "2014-03-07T18:39:53.554Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:55.664Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:55.862Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:55.999Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.165Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.215Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.499Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.524Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.665Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.741Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.854Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 90,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.859Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 90,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:56.999Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.024Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.167Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.247Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.360Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.360Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.499Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.548Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.697Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.747Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.854Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:57.859Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.013Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.057Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.191Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.214Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.354Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.359Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.552Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.748Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:58.859Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.024Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.245Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.359Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.557Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.747Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:39:59.861Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-373E-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:03.164Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 90,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:13.164Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:23.164Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:33.167Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:43.197Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 86,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:53.170Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:55.499Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 88,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:55.664Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 90,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:55.854Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:55.999Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 87,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:56.164Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 89,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T18:40:56.354Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 90,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3730-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T19:41:00.910Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T19:41:02.906Z",
+   "bto_us": 11500,
+   "bto_corrected_us": 11500,
+   "bfo_hz": 111,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36745.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 29.144,
+   "derived_elevation_deg_approx": 56.0
+  },
+  {
+   "utc": "2014-03-07T20:41:02.907Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T20:41:04.904Z",
+   "bto_us": 11740,
+   "bto_corrected_us": 11740,
+   "bfo_hz": 141,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36786.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 29.803,
+   "derived_elevation_deg_approx": 55.25
+  },
+  {
+   "utc": "2014-03-07T21:41:24.907Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T21:41:26.905Z",
+   "bto_us": 12780,
+   "bto_corrected_us": 12780,
+   "bfo_hz": 168,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 36954.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 32.406,
+   "derived_elevation_deg_approx": 52.28
+  },
+  {
+   "utc": "2014-03-07T22:41:19.907Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-07T22:41:21.906Z",
+   "bto_us": 14540,
+   "bto_corrected_us": 14540,
+   "bfo_hz": 204,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37238.6,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 36.425,
+   "derived_elevation_deg_approx": 47.73
+  },
+  {
+   "utc": "2014-03-07T23:14:00.904Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:01.196Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 217,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:01.386Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:01.554Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:01.697Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:01.903Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.049Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.196Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x30 - Call Progress - Test",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.386Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.532Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.697Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:02.888Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:03.071Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 217,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:03.196Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:03.386Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:03.531Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:03.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 216,
+   "msg": "0x60 - Telephony Acknowledge",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:08.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 220,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:18.697Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 218,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:28.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 222,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:38.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 220,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:48.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 220,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:14:58.696Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 218,
+   "msg": "0x30 - Call Progress - Status Report",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:01.197Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 218,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:01.386Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 217,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:01.532Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 219,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:01.697Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 219,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:01.886Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 217,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-07T23:15:02.032Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": 219,
+   "msg": "0x30 - Call Progress - Channel Release",
+   "channel": "IOR-3737-21000",
+   "channel_type": "C-Channel RX",
+   "channel_unit_id": 6,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "C-channel (voice call signalling): BFO only, no BTO recorded for voice channels."
+   ]
+  },
+  {
+   "utc": "2014-03-08T00:10:58.000Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-08T00:10:59.928Z",
+   "bto_us": 18040,
+   "bto_corrected_us": 18040,
+   "bfo_hz": 252,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36ED",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 4,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "derived_sat_aircraft_range_km": 37803.7,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 43.546,
+   "derived_elevation_deg_approx": 39.77
+  },
+  {
+   "utc": "2014-03-08T00:19:29.416Z",
+   "bto_us": 23000,
+   "bto_corrected_us": 18400,
+   "bfo_hz": 182,
+   "msg": "0x10 - Log-on Request (ISU)/Log-on Flight Information (SSU)",
+   "channel": "IOR-R600-0-36F8",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "bto_correction": "-4600 us fixed Log-on Request offset (Inmarsat/ATSB)",
+   "derived_sat_aircraft_range_km": 37862.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 44.232,
+   "derived_elevation_deg_approx": 39.02
+  },
+  {
+   "utc": "2014-03-08T00:19:31.572Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x11 - Log-on Confirm",
+   "channel": "IOR-P600-0-36FC",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-08T00:19:37.443Z",
+   "bto_us": 49660,
+   "bto_corrected_us": 18380,
+   "bfo_hz": -2,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-R1200-0-36F6",
+   "channel_type": "R-Channel RX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [],
+   "bto_correction": "DERIVED: -N*7820 us with N=4 (DSTG anomaly model; corrected value not printed by DSTG)",
+   "derived_sat_aircraft_range_km": 37859.0,
+   "derived_arc_central_angle_deg_10.668km_alt_spherical": 44.198,
+   "derived_elevation_deg_approx": 39.05
+  },
+  {
+   "utc": "2014-03-08T00:19:38.407Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x15 - Log-on/Log-off Acknowledge",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-08T01:15:56.000Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-08T01:16:06.000Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  },
+  {
+   "utc": "2014-03-08T01:16:15.000Z",
+   "bto_us": null,
+   "bto_corrected_us": null,
+   "bfo_hz": null,
+   "msg": "0x14 - Log Control - Log-on Interrogation",
+   "channel": "IOR-P10500-0-386B",
+   "channel_type": "P-Channel TX",
+   "channel_unit_id": 10,
+   "source": "Inmarsat SU log released by Malaysia DCA, 27 May 2014 ('MH370 Data Communication Logs', 47 pp; copy at i2.cdn.turner.com/cnn/2014/images/05/27/flight.370.data.logs.pdf)",
+   "notes": [
+    "GES->AES transmission (key event marker); no BTO/BFO."
+   ]
+  }
+ ]
+}
