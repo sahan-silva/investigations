@@ -277,6 +277,41 @@ tiles = "".join([
     tile("~A$10m", "in cyber-specific court penalties since 2022", "Optus and Medibank cases still unresolved"),
 ])
 
+# ---------- defensive AI section ----------
+dai = D("defensive_ai")
+RD = {"deployed": ("In use", "pK"), "piloted": ("Limited preview", "pI"), "research": ("Research only", "pS")}
+def rpill(r): return f'<span class="pill {RD[r][1]}">{RD[r][0]}</span>'
+dai_ev_rows = [[f'<b>{E(e["area"])}</b>', rpill(e["readiness"]), E(e["finding"]), E(e["caveat"]), " ".join(link(u, str(i + 1)) for i, u in enumerate(e["sources"]))] for e in dai["evidence"]]
+def hbars(items, w=720):
+    """Horizontal bars for a few long-labelled values, in percent."""
+    rh, L, R = 46, 8, 60
+    h = rh * len(items) + 8; pw = w - L - R
+    o = [f'<svg viewBox="0 0 {w} {h}" role="img" style="min-width:420px">']
+    for i, it in enumerate(items):
+        y = 4 + i * rh; bw = pw * it["missed_pct"] / 100
+        o.append(f'<text class="ax" x="{L}" y="{y+13}">{E(it["label"])}</text>'
+                 f'<rect class="s1" x="{L}" y="{y+19}" width="{max(bw,2):.1f}" height="16" rx="3" data-tip="{E(it["label"])}: {it["missed_pct"]}% of attack alerts missed"/>'
+                 f'<text class="val" x="{L+bw+8:.1f}" y="{y+32}">{it["missed_pct"]}%</text>')
+    o.append("</svg>")
+    return "".join(o)
+dai_triage = figure("Share of real attack alerts missed by AI triage, by agent design", hbars(dai["triage_chart"]),
+    'Lower is better. One replayed enterprise attack dataset, research setting, not tested on Australian data. Source: ' + link("https://www.alphaxiv.org/abs/2610.10608", "arXiv 2610.10608") + ".",
+    table(["Design", "Attack alerts missed"], [[E(t["label"]), f'{t["missed_pct"]}%'] for t in dai["triage_chart"]]))
+dai_move_rows = [[f'<b>{m["id"]}</b>', f'<b>{E(m["name"])}</b><br><small>{E(m["what"])}</small>', E(m["closes"]), E(", ".join(m["scenarios"])), E(m["owner"]), E(m["horizon"]), rpill(m["readiness"])] for m in dai["moves"]]
+SN = {s["id"]: s["name"] for s in scen["scenarios"]}
+def dai_matrix():
+    head = "<tr><th>Move</th>" + "".join(f'<th class="rot" data-tip="{E(sid)} {E(SN[sid])}">{sid}</th>' for sid in SN) + "</tr>"
+    body = ""
+    for m in dai["moves"]:
+        body += f'<tr><th scope="row">{m["id"]} {E(m["name"])}</th>' + "".join(
+            (f'<td class="h3" data-tip="{m["id"]} {E(m["name"])} helps against {sid} {E(SN[sid])}">●</td>' if sid in m["scenarios"] else '<td class="h0"></td>') for sid in SN) + "</tr>"
+    uncovered = [sid for sid in SN if not any(sid in m["scenarios"] for m in dai["moves"])]
+    note = ('<p class="note">Scenario names: ' + "; ".join(f"{sid} {E(n)}" for sid, n in SN.items()) + "." +
+            (f' No move maps to {", ".join(uncovered)}: AI adds little there and the fundamentals below carry the load.' if uncovered else "") + " The mapping is analyst judgement.</p>")
+    return f'<div class="scroll"><table class="matrix"><thead>{head}</thead><tbody>{body}</tbody></table></div>' + note
+dai_notfixed = "".join(f"<li>{E(x)}</li>" for x in dai["not_fixed_by_ai"])
+dai_score = table(["Measure", "Now", "Target for 2028"], [[f'<b>{E(x["measure"])}</b>', E(x["now"]), E(x["target_2028"])] for x in dai["scorecard"]])
+
 CSS = open(os.path.join(HERE, "report.css")).read()
 JS = open(os.path.join(HERE, "report.js")).read()
 BODY = open(os.path.join(HERE, "report_body.html")).read()
@@ -297,6 +332,8 @@ ctx = dict(
     scen=table(["", "Scenario", "Actor", "Data or access used", "Likelihood", "Impact", "Precedent", "Early indicators", "Mitigations"], scen_rows, "wide"),
     hyp=hyp, expo=table(["Case", "Average breaches per adult", "In at least 1", "At least 2", "At least 3", "At least 4"], expo_rows), inc_rows=inc_rows, sectors_btn=sectors_btn,
     n_inc=str(len(inc)), n_unattr=str(by_conf["unattributed"]), n_gov=str(by_conf["government"]), n_self=str(by_conf["self-claimed"]), n_res=str(by_conf["researcher"]), repo=REPO,
+    dai_ev=table(["Area", "Readiness", "What the evidence shows", "Caveat", "Sources"], dai_ev_rows, "wide"), dai_triage=dai_triage,
+    dai_moves=table(["", "Move", "Gap it closes", "Scenarios", "Who would lead", "Timing", "Readiness"], dai_move_rows, "wide"), dai_matrix=dai_matrix(), dai_notfixed=dai_notfixed, dai_score=dai_score,
     grades=" ".join(f'<span class="pill p{k}">{E(v)}</span>' for k, v in SCALE.items()),
 )
 for k, v in ctx.items(): BODY = BODY.replace("{{" + k + "}}", v)
@@ -305,7 +342,7 @@ assert not left, left
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Australian cyber threat assessment</title>
-<meta name="claude:search" content="An open-source threat assessment of cyber attacks on Australia from 2022 to December 2026. It shows an incident timeline, official statistics charts, an actor and sector matrix, scenario tables, data misuse pathways and recommendations for authorities and defenders. A long visual report with filterable tables and hover detail on charts.">
+<meta name="claude:search" content="An open-source threat assessment of cyber attacks on Australia from 2022 to December 2026. It shows an incident timeline, official statistics charts, an actor and sector matrix, scenario tables, data misuse pathways, a defensive AI strategy and recommendations for authorities and defenders. A long visual report with filterable tables and hover detail on charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{BODY}<div id="tip" role="status"></div><script>{JS}</script></body></html>"""
 out = os.path.join(ROOT, "report", "cyber-australia-report.html")
