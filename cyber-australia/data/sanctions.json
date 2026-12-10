@@ -1,0 +1,154 @@
+[
+  {
+    "date": "2024-01-23",
+    "target": "Aleksandr Gennadievich Ermakov",
+    "linked_group": "REvil-linked / Medibank breach",
+    "reason": "Linked by ASD and AFP to compromise of Medibank Private network",
+    "instrument": "Autonomous Sanctions Act 2011; Autonomous Sanctions Regulations 2011 (significant cyber incidents framework); Thematic Sanctions Instrument 2022 - targeted financial sanction and travel ban",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-response-medibank-private-cyber-attack"
+  },
+  {
+    "date": "2024-05-08",
+    "target": "Dmitry Yuryevich Khoroshev",
+    "linked_group": "LockBit",
+    "reason": "Senior leadership role in LockBit ransomware group (119 Australian victims)",
+    "instrument": "Significant cyber incidents framework (Autonomous Sanctions Act 2011 / Regulations 2011) - TFS and travel ban; coordinated with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanction-imposed-russian-citizen-ransomware-activity"
+  },
+  {
+    "date": "2024-10-02",
+    "target": "Maksim Viktorovich Yakubets",
+    "linked_group": "Evil Corp",
+    "reason": "Senior role in Evil Corp ransomware/cybercrime group",
+    "instrument": "Significant cyber incidents framework - TFS and travel ban; coordinated with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-imposed-russian-citizens-cybercrime"
+  },
+  {
+    "date": "2024-10-02",
+    "target": "Igor Olegovich Turashev",
+    "linked_group": "Evil Corp",
+    "reason": "Senior role in Evil Corp ransomware/cybercrime group",
+    "instrument": "Significant cyber incidents framework - TFS and travel ban; coordinated with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-imposed-russian-citizens-cybercrime"
+  },
+  {
+    "date": "2024-10-02",
+    "target": "Aleksandr Viktorovich Ryzhenkov",
+    "linked_group": "Evil Corp",
+    "reason": "Senior role in Evil Corp ransomware/cybercrime group",
+    "instrument": "Significant cyber incidents framework - TFS and travel ban; coordinated with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-imposed-russian-citizens-cybercrime"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "ZServers (entity)",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "Aleksandr Bolshakov (owner)",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "Aleksandr Mishin",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "Ilya Sidorov",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "Dmitriy Bolshakov",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-02-12",
+    "target": "Igor Odintsov",
+    "linked_group": "ZServers bulletproof hosting / Medibank data; LockBit and BianLian affiliates",
+    "reason": "Provided infrastructure used to host and release data stolen from Medibank and enabled other ransomware",
+    "instrument": "Significant cyber incidents framework - TFS and travel bans (first entity designation); coordinated with UK and US",
+    "source": "https://www.minister.defence.gov.au/media-releases/2025-02-12/further-cyber-sanctions-response-medibank-private-cyberattack"
+  },
+  {
+    "date": "2025-11-20",
+    "target": "Media Land LLC (entity)",
+    "linked_group": "Media Land bulletproof hosting supporting ransomware",
+    "reason": "Provided ransomware infrastructure enabling attacks on Australian financial institutions, businesses and critical international infrastructure",
+    "instrument": "Significant cyber incidents framework (5th use) - TFS and travel bans; with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-imposed-russian-cybercrime-service-providers-malicious-cyber-activity"
+  },
+  {
+    "date": "2025-11-20",
+    "target": "ML.Cloud LLC (entity)",
+    "linked_group": "Media Land bulletproof hosting supporting ransomware",
+    "reason": "Provided ransomware infrastructure enabling attacks on Australian financial institutions, businesses and critical international infrastructure",
+    "instrument": "Significant cyber incidents framework (5th use) - TFS and travel bans; with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-imposed-russian-cybercrime-service-providers-malicious-cyber-activity"
+  },
+  {
+    "date": "2025-11-20",
+    "target": "Aleksandr Alexandrovich Volosovik",
+    "linked_group": "Media Land bulletproof hosting supporting ransomware",
+    "reason": "Provided ransomware infrastructure enabling attacks on Australian financial institutions, businesses and critical international infrastructure",
+    "instrument": "Significant cyber incidents framework (5th use) - TFS and travel bans; with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-imposed-russian-cybercrime-service-providers-malicious-cyber-activity"
+  },
+  {
+    "date": "2025-11-20",
+    "target": "Kirill Andreevich Zatolokin",
+    "linked_group": "Media Land bulletproof hosting supporting ransomware",
+    "reason": "Provided ransomware infrastructure enabling attacks on Australian financial institutions, businesses and critical international infrastructure",
+    "instrument": "Significant cyber incidents framework (5th use) - TFS and travel bans; with UK and US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-imposed-russian-cybercrime-service-providers-malicious-cyber-activity"
+  },
+  {
+    "date": "2025-11-06",
+    "target": "Four entities and one individual (names not retrieved)",
+    "linked_group": "DPRK cybercrime / cryptocurrency theft",
+    "reason": "Cybercrime supporting and funding DPRK WMD and ballistic missile programs",
+    "instrument": "Australian autonomous sanctions (framework not stated; inferred DPRK country regime) - TFS and travel bans; with US",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-cyber-criminals-funding-north-korean-weapons-mass-destruction"
+  },
+  {
+    "date": "2026-10-23",
+    "target": "Sim Hyon Sop",
+    "linked_group": "DPRK fraudulent IT worker networks",
+    "reason": "Facilitating DPRK IT workers posing as other nationals to raise revenue for weapons programs",
+    "instrument": "Australian autonomous sanctions (inferred DPRK regime) - TFS and travel bans; coordinated with partners incl. EU",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-targeting-north-korean-fraudulent-it-worker-networks-and-cybercrime"
+  },
+  {
+    "date": "2026-10-23",
+    "target": "Yu Py Ung (as printed by ABC; possibly Yu Pyong Ung)",
+    "linked_group": "DPRK fraudulent IT worker networks",
+    "reason": "Facilitating DPRK IT workers posing as other nationals to raise revenue for weapons programs",
+    "instrument": "Australian autonomous sanctions (inferred DPRK regime) - TFS and travel bans; coordinated with partners incl. EU",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-targeting-north-korean-fraudulent-it-worker-networks-and-cybercrime"
+  },
+  {
+    "date": "2026-10-23",
+    "target": "Two North Korean entities (names not retrieved)",
+    "linked_group": "DPRK fraudulent IT worker networks",
+    "reason": "Facilitating DPRK IT workers posing as other nationals to raise revenue for weapons programs",
+    "instrument": "Australian autonomous sanctions (inferred DPRK regime) - TFS and travel bans; coordinated with partners incl. EU",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/sanctions-targeting-north-korean-fraudulent-it-worker-networks-and-cybercrime"
+  }
+]

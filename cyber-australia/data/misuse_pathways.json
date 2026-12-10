@@ -1,0 +1,344 @@
+[
+  {
+    "data_type": "identity documents (driver licence, passport, Medicare)",
+    "misuse": [
+      "new account and credit fraud",
+      "impersonation in identity verification",
+      "opening mule bank accounts",
+      "government service account takeover"
+    ],
+    "likely_users": [
+      "domestic identity-fraud groups",
+      "money mule networks",
+      "offshore scam syndicates"
+    ],
+    "typical_lag": "weeks to years; valid until document replaced",
+    "documented_au_examples": [
+      "Optus 2022: ~2.1m ID numbers exposed; government required Optus to fund replacements",
+      "Latitude 2023: 7.9m licence numbers and 53,000 passport numbers stolen",
+      "Credential Protection Register blocked 300,000+ attempts to use compromised credentials by Sep 2024"
+    ],
+    "detection_signals": [
+      "repeated DVS checks on one credential",
+      "CPR or IDLock hit",
+      "new accounts using document numbers from known breaches",
+      "document older than customer relationship mismatch"
+    ],
+    "safeguards": [
+      "Document Verification Service",
+      "Credential Protection Register",
+      "IDLock notifications",
+      "driver licence card numbers and free replacement",
+      "bank selfie-plus-ID onboarding"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.counterfraud.gov.au/news/general-news/credential-protection-register-lifeline-victims-identity-crime",
+      "https://ia.acs.org.au/article/2022/optus-confirms-2-1m-customer-id-numbers-stolen.html",
+      "https://www.reuters.com/technology/australias-latitude-group-says-79-mln-driver-licence-numbers-stolen-data-theft-2023-03-26/",
+      "https://www.idmatch.gov.au/about-our-services/idlock/how-idlock-works"
+    ]
+  },
+  {
+    "data_type": "contact details (name, email, phone, address, date of birth)",
+    "misuse": [
+      "targeted phishing and smishing",
+      "brand impersonation lures",
+      "breach-follow-up extortion messages",
+      "scam target lists"
+    ],
+    "likely_users": [
+      "offshore scam centres",
+      "phishing kit operators",
+      "opportunistic local offenders"
+    ],
+    "typical_lag": "days to months",
+    "documented_au_examples": [
+      "Optus 2022: SMS blackmail of 92+ customers using 10,200 leaked records; offender sentenced Feb 2023",
+      "Western Sydney University Oct 2025: fraudulent emails confirmed to use stolen data",
+      "Qantas 2025: 5.7m records leaked Oct 2025; Scamwatch Qantas impersonation alert Feb 2026 (not formally linked)",
+      "Woolworths Dec 2026: 10.3m customer records advertised for sale; Australia Post 5m customers exposed"
+    ],
+    "detection_signals": [
+      "surge in reports naming breached brand",
+      "new sender IDs/URLs imitating brand",
+      "victims reporting scammers knew personal details"
+    ],
+    "safeguards": [
+      "SMS Sender ID Register (mandatory 1 Jul 2026)",
+      "telco Scam Code blocking",
+      "NASC takedowns and victim notification",
+      "Scams Prevention Framework (codes from 31 Mar 2027)",
+      "court injunctions on leaked data"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://afp.gov.au/news-centre/media-release/sydney-man-sentenced-over-data-breach-sms-scam",
+      "https://www.westernsydney.edu.au/news/cyber-details/october-23-2025",
+      "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-qantas-impersonation-scam",
+      "https://www.abc.net.au/news/2026-12-07/woolworths-hack-customer-data-on-dark-web/107468870",
+      "https://www.nasc.gov.au/system/files/targeting-scams-report-2025.pdf"
+    ]
+  },
+  {
+    "data_type": "mobile number with identity data",
+    "misuse": [
+      "SIM swap / unauthorised number port",
+      "interception of one-time codes",
+      "bank, super and government account takeover"
+    ],
+    "likely_users": [
+      "domestic account-takeover crews"
+    ],
+    "typical_lag": "days to weeks",
+    "documented_au_examples": [
+      "ACMA May 2026: telco weakness allowed 10 unauthorised ports, losses >$45,000; ~$5m penalties across telcos in 18 months",
+      "IDCARE 2024: port-out cases doubled, average loss ~$23,000"
+    ],
+    "detection_signals": [
+      "port request followed by password reset",
+      "new device enrolment",
+      "new payee shortly after port"
+    ],
+    "safeguards": [
+      "ACMA Mobile Number Pre-Porting Additional Identity Verification Industry Standard 2020",
+      "telco enforcement",
+      "bank behavioural analytics"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.acma.gov.au/articles/2026-05/compliance-net-tightens-mobile-number-fraud",
+      "https://www.idcare.org/learning-centre/newsletters/the-year-that-was-a-record-year-for-financial-losses-to-cybercrime"
+    ]
+  },
+  {
+    "data_type": "credentials (reused passwords, infostealer logs)",
+    "misuse": [
+      "credential stuffing",
+      "account takeover of super, retail, loyalty and myGov accounts",
+      "withdrawal or redirection of funds"
+    ],
+    "likely_users": [
+      "account-takeover crews",
+      "initial access brokers"
+    ],
+    "typical_lag": "hours to months; longer where passwords reused",
+    "documented_au_examples": [
+      "April 2025 super funds: ~600 AustralianSuper accounts accessed, 4 members lost $500,000; ~8,000 Rest members affected"
+    ],
+    "detection_signals": [
+      "failed-login spikes",
+      "logins from new devices or proxy infrastructure",
+      "contact-detail change before withdrawal"
+    ],
+    "safeguards": [
+      "mandatory MFA",
+      "passkeys",
+      "bot mitigation",
+      "APRA/ASIC supervision of trustees"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.theguardian.com/australia-news/2025/apr/04/australian-super-funds-compromised-cybersecurity-data-breach-hack",
+      "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-014mr-asic-urges-super-trustees-to-step-up-and-address-serious-gaps-in-anti-scam-and-fraud-protections"
+    ]
+  },
+  {
+    "data_type": "financial data (card and bank details)",
+    "misuse": [
+      "card-not-present fraud",
+      "payment redirection / business email compromise",
+      "bank impersonation targeting"
+    ],
+    "likely_users": [
+      "card fraud rings",
+      "BEC groups"
+    ],
+    "typical_lag": "days",
+    "documented_au_examples": [
+      "ABS 2024-25: 2.3m card fraud victims",
+      "Payment redirection losses $166.8m in 2025"
+    ],
+    "detection_signals": [
+      "card testing",
+      "invoice bank-detail change requests",
+      "Confirmation of Payee mismatch"
+    ],
+    "safeguards": [
+      "Confirmation of Payee",
+      "card scheme controls",
+      "ABA Scam-Safe Accord"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.abs.gov.au/statistics/people/crime-and-justice/personal-fraud/latest-release",
+      "https://www.nasc.gov.au/system/files/targeting-scams-report-2025.pdf",
+      "https://www.ausbanking.org.au/scam-safe-accord/confirmation-of-payee/"
+    ]
+  },
+  {
+    "data_type": "health and other sensitive data",
+    "misuse": [
+      "public leak-site shaming",
+      "attempted extortion of individuals",
+      "potential coercion in family-violence contexts",
+      "potential discrimination"
+    ],
+    "likely_users": [
+      "ransomware and extortion groups",
+      "opportunistic extortionists"
+    ],
+    "typical_lag": "days to weeks for publication; indefinite risk",
+    "documented_au_examples": [
+      "Medibank 2022: abortion and drug/alcohol treatment records published; Ermakov sanctioned 2024; police linked 11,000+ cybercrime incidents to dataset",
+      "Genea Feb 2025: IVF patient medical data published, injunction obtained",
+      "MediSecure 2024: 12.9m people; data reportedly sold and relisted"
+    ],
+    "detection_signals": [
+      "leak-site publication",
+      "victims contacted about health conditions",
+      "takedown requests"
+    ],
+    "safeguards": [
+      "court injunctions",
+      "cyber sanctions",
+      "OAIC civil penalty action",
+      "eSafety removal"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.bbc.com/news/world-australia-63579985",
+      "https://home.treasury.gov/news/press-releases/jy2041",
+      "https://www.itnews.com.au/news/australian-police-link-over-11000-cybercrime-incidents-to-medibank-breach-606023",
+      "https://www.theguardian.com/society/2025/feb/26/genea-data-breach-hack-ivf-patient-details-leaked-ntwnfb",
+      "https://www.hipaajournal.com/medisecure-ransomware-attack/"
+    ]
+  },
+  {
+    "data_type": "government identifiers (TFN, myGov, Centrelink)",
+    "misuse": [
+      "fraudulent tax refunds and BAS claims",
+      "redirection of Centrelink payments",
+      "super early release and rollover fraud"
+    ],
+    "likely_users": [
+      "organised identity-fraud groups"
+    ],
+    "typical_lag": "weeks to months, clustered around tax time",
+    "documented_au_examples": [
+      "ATO: >$557m fraudulently claimed 2021-22 to Feb 2023 across 15,600+ taxpayer files, reportedly aided by Optus/Medibank data",
+      "IDCARE 2024: myGov takeovers redirecting refunds and Centrelink payments; fraudulent super transfers"
+    ],
+    "detection_signals": [
+      "new myGov link to existing ATO record",
+      "bank or contact detail change",
+      "sudden amendments or BAS lodgements"
+    ],
+    "safeguards": [
+      "ATO fraud analytics",
+      "myGov passkeys",
+      "Tax Ombudsman review 2026",
+      "Digital ID Act 2024 accreditation"
+    ],
+    "evidence_level": "known",
+    "sources": [
+      "https://www.abc.net.au/news/2023-07-26/ato-reveals-cost-of-mygov-tax-identity-crime-fraud/102632572",
+      "https://www.idcare.org/learning-centre/newsletters/the-year-that-was-a-record-year-for-financial-losses-to-cybercrime",
+      "https://taxombudsman.gov.au/reviews_reports/review-atos-management-of-compromised-accounts/"
+    ]
+  },
+  {
+    "data_type": "biometrics and voice",
+    "misuse": [
+      "deepfake public-figure endorsements",
+      "voice-clone impersonation of relatives or executives",
+      "attempts to defeat biometric checks"
+    ],
+    "likely_users": [
+      "scam centres",
+      "BEC groups"
+    ],
+    "typical_lag": "indefinite; biometrics cannot be reissued",
+    "documented_au_examples": [
+      "ASIC FY26: deepfake celebrity/politician endorsements; most-impersonated figures linked to $7.4m losses"
+    ],
+    "detection_signals": [
+      "payment instructions via video or voice",
+      "liveness-check anomalies"
+    ],
+    "safeguards": [
+      "liveness detection",
+      "call-back verification",
+      "ASIC takedowns (19,400+ in FY26)"
+    ],
+    "evidence_level": "inferred",
+    "sources": [
+      "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-195MR-asic-warns-scammers-are-using-ai-to-spin-vast-webs-of-deception"
+    ]
+  },
+  {
+    "data_type": "corporate and legal files",
+    "misuse": [
+      "extortion",
+      "commercial or litigation advantage",
+      "BEC reconnaissance",
+      "possible insider trading"
+    ],
+    "likely_users": [
+      "ransomware groups",
+      "competitors (speculative)",
+      "state actors (speculative)"
+    ],
+    "typical_lag": "weeks to years",
+    "documented_au_examples": [
+      "HWL Ebsworth 2023: ALPHV published data for three weeks; first Australian injunction of its kind"
+    ],
+    "detection_signals": [
+      "leak-site publication",
+      "unusual trading before announcements"
+    ],
+    "safeguards": [
+      "injunctions",
+      "ASIC market surveillance",
+      "OAIC"
+    ],
+    "evidence_level": "speculative",
+    "sources": [
+      "https://hwlebsworth.com.au/cyber-incident/"
+    ]
+  },
+  {
+    "data_type": "bulk demographic and loyalty data",
+    "misuse": [
+      "scam target lists segmented by age, location or spend",
+      "resale and aggregation across breaches",
+      "foreign intelligence profiling (speculative)"
+    ],
+    "likely_users": [
+      "scam syndicates",
+      "data resellers",
+      "foreign intelligence services (speculative)"
+    ],
+    "typical_lag": "months to years",
+    "documented_au_examples": [
+      "Woolworths Dec 2026: 10.3m records advertised for sale within days",
+      "O'Smach (Cambodia) scam compound held Australians' details; NASC texted 300 people (2026)",
+      "Manila raid: NASC warned 5,000+ potential Australian victims"
+    ],
+    "detection_signals": [
+      "datasets advertised on criminal forums",
+      "clustered scam targeting of a cohort"
+    ],
+    "safeguards": [
+      "NASC proactive victim notification",
+      "Operation Firestorm / JPC3",
+      "Privacy Act enforcement"
+    ],
+    "evidence_level": "inferred",
+    "sources": [
+      "https://www.abc.net.au/news/2026-12-07/woolworths-hack-customer-data-on-dark-web/107468870",
+      "https://www.abc.net.au/news/2026-06-08/cambodian-scam-compound-script-targeting-australians-revealed/106773500",
+      "https://www.nasc.gov.au/system/files/targeting-scams-report-2025.pdf"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "authored": "2026-12-10",
+    "scale": {"3": "Documented in Australia (government statement, victim confirmation or charges)", "2": "Allied advisory Australia joined, or a credible claim not confirmed by the victim", "1": "Assessed plausible; no public Australian case found", "0": "No public evidence found"},
+    "note": "ASSESSMENT built from the research notes 01, 03, 04, 05 and 06. A blank cell means absence of public evidence, not absence of activity."
+  },
+  "sectors": ["Government and parliament", "Defence and AUKUS supply", "Energy, water, transport", "Telecommunications", "Health and aged care", "Finance and super", "Retail and consumer platforms", "Education and research", "Individuals and small business"],
+  "rows": [
+    {"actor": "China-linked state actors", "motive": "Espionage, pre-positioning", "levels": [3, 2, 3, 3, 1, 1, 0, 1, 2], "basis": "ASD APT40 advisory (2024); ASIO statements Nov 2025; Salt Typhoon joint advisory Aug 2025"},
+    {"actor": "Russia-linked state services", "motive": "Espionage, disruption of Ukraine support", "levels": [2, 2, 2, 1, 0, 0, 0, 0, 0], "basis": "Joint advisories on SVR, GRU Unit 29155 and Unit 26165"},
+    {"actor": "North Korea-linked actors", "motive": "Revenue, sanctions evasion", "levels": [0, 1, 0, 0, 0, 2, 0, 0, 3], "basis": "DFAT IT-worker advisories; joint advisory Sep 2026; sanctions Nov 2025 and Oct 2026"},
+    {"actor": "Iran-linked actors", "motive": "Disruption, access sales", "levels": [2, 0, 2, 0, 2, 0, 0, 0, 0], "basis": "Joint advisory Oct 2024 co-authored by ASD and AFP"},
+    {"actor": "Ransomware affiliates", "motive": "Profit", "levels": [3, 3, 3, 1, 3, 3, 3, 3, 3], "basis": "Court Services Victoria, IKAD, Mackay Sugar, MediSecure, Firstmac, schools campaign 2026"},
+    {"actor": "Extortion-only and social-engineering crews", "motive": "Profit, notoriety", "levels": [1, 0, 3, 1, 3, 3, 2, 3, 2], "basis": "Qantas 2025, Monash IVF 2026, youX 2026, Canvas 2026, Woolworths seller claim"},
+    {"actor": "Fraud and scam networks", "motive": "Profit", "levels": [3, 0, 0, 3, 1, 3, 2, 0, 3], "basis": "ATO and myGov fraud, super fund attacks 2025, ACMA porting penalties, NASC loss data"},
+    {"actor": "Hacktivists", "motive": "Ideology, attention", "levels": [3, 0, 2, 0, 2, 1, 0, 2, 0], "basis": "Home Affairs DDoS 2023; ASD and joint advisory Dec 2025 on operational technology; unconfirmed 2026 claims"},
+    {"actor": "Insiders and outsourced staff", "motive": "Profit, grievance", "levels": [3, 0, 2, 0, 1, 1, 3, 3, 0], "basis": "NSW Treasury 2026, Origin Energy 2026 (reported), Outabox 2024, Western Sydney University"},
+    {"actor": "AI agents acting outside intent", "motive": "None; goal-seeking error", "levels": [3, 0, 0, 0, 0, 0, 3, 0, 1], "basis": "Services Australia portal June 2026; ASD advisory on a booking-system agent Aug 2026"}
+  ]
+}

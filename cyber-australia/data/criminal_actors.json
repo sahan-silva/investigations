@@ -1,0 +1,658 @@
+[
+  {
+    "actor": "REvil-linked actors (Medibank)",
+    "category": "ransomware",
+    "model": "RaaS affiliate",
+    "origin_assessed": "Russia (government sanction of Russian national)",
+    "au_victims": [
+      "Medibank Private (2022)"
+    ],
+    "sectors": [
+      "health insurance"
+    ],
+    "first_seen_au": "2022-10",
+    "status_2026": "defunct",
+    "attribution_confidence": "government (AU/US/UK sanctions on Aleksandr Ermakov)",
+    "law_enforcement_action": "Australia's first cyber sanction 23 Jan 2024 under Operation Aquila",
+    "sources": [
+      "https://www.asd.gov.au/news/2024-01-23-cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise",
+      "https://www.bleepingcomputer.com/news/security/australia-usa-uk-sanction-revil-hacker-behind-medibank-data-breach/"
+    ]
+  },
+  {
+    "actor": "ALPHV/BlackCat",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": "Russian-speaking (press)",
+    "au_victims": [
+      "HWL Ebsworth (2023; data of ~65 government agencies)"
+    ],
+    "sectors": [
+      "legal",
+      "government (downstream)"
+    ],
+    "first_seen_au": "2023-04",
+    "status_2026": "defunct",
+    "attribution_confidence": "self-claimed; press",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.cyberdaily.au/industry/8998-hwl-ebsworth-allegedly-hacked-by-blackcat-ransomware-group",
+      "https://www.bankinfosecurity.com/australian-law-firm-hack-impacted-65-government-agencies-a-23110"
+    ]
+  },
+  {
+    "actor": "LockBit / LockBit5",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": "Russia (leader sanctioned as Russian citizen)",
+    "au_victims": [
+      "Poole Group (Oct 2026)",
+      "O'Brien Group Australia (Nov 2026, claim disputed)"
+    ],
+    "sectors": [
+      "consulting",
+      "hospitality"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active again as LockBit5 (≈300 global posts in 2026; 5.6% of AU claims Sep-Dec 2026)",
+    "attribution_confidence": "government (sanctions); self-claimed for victims",
+    "law_enforcement_action": "Operation Cronos Feb 2024 (AFP assisted); Khoroshev sanctioned by Australia 8 May 2024; Zservers sanctioned Feb 2025",
+    "sources": [
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/",
+      "https://www.asd.gov.au/news/2024-05-08-australias-second-ever-cyber-sanction-imposed",
+      "https://afp.gov.au/news-centre/media-release/afp-helps-ransomware-victims-during-global-operations-second-phase",
+      "https://www.stingrai.io/blog/ransomware-leak-site-statistics-2026"
+    ]
+  },
+  {
+    "actor": "BianLian",
+    "category": "extortion",
+    "model": "ransomware then exfiltration-only extortion (from Jan 2024)",
+    "origin_assessed": "likely Russia (ASD)",
+    "au_victims": [],
+    "sectors": [
+      "critical infrastructure",
+      "professional services",
+      "property development"
+    ],
+    "first_seen_au": null,
+    "status_2026": "unknown/low",
+    "attribution_confidence": "government (ASD advisory)",
+    "law_enforcement_action": "ASD co-signed advisory updated 21 Nov 2024",
+    "sources": [
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025",
+      "https://www.cyber.gov.au/advisory/stopransomware-bianlian-ransomware-group"
+    ]
+  },
+  {
+    "actor": "Qilin (Agenda)",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": "Russian-speaking ecosystem (inferred; not government-attributed)",
+    "au_victims": [
+      "Calvary Christian College (Nov 2026)",
+      "Chadwick Switchboards (Oct 2026)",
+      "Thorndale Foundation (Sep 2026)",
+      "regional RSL club (2026)"
+    ],
+    "sectors": [
+      "education",
+      "manufacturing",
+      "non-profit",
+      "hospitality",
+      "professional services"
+    ],
+    "first_seen_au": null,
+    "status_2026": "dominant: most AU listings Jan-Nov 2026 (27); 33.3% of AU ransomware claims Sep-Dec 2026",
+    "attribution_confidence": "self-claimed; researcher ranking",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/",
+      "https://brandefense.io/odin-research/country-reports/australia-2026/",
+      "https://www.stingrai.io/blog/ransomware-leak-site-statistics-2026"
+    ]
+  },
+  {
+    "actor": "The Gentlemen (Storm-2697)",
+    "category": "ransomware",
+    "model": "RaaS (ex-Qilin affiliate crew per researchers)",
+    "origin_assessed": null,
+    "au_victims": [
+      "St Peters Anglican Primary School",
+      "Campbelltown Anglican Schools Council",
+      "All Souls St Gabriels School",
+      "Mandurah SES",
+      "Epichealth Medical Clinics",
+      "sugar manufacturer (2026)"
+    ],
+    "sectors": [
+      "schools",
+      "health",
+      "government services",
+      "manufacturing"
+    ],
+    "first_seen_au": "2026-03",
+    "status_2026": "dominant: #2 in AU 2026 (19 listings); 22.2% of AU claims Sep-Dec 2026; global #1-2",
+    "attribution_confidence": "self-claimed (several victim-confirmed); researcher (Unit 42, Group-IB)",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://unit42.paloaltonetworks.com/the-gentlemen-ransomware/",
+      "https://www.group-ib.com/blog/ransomware-2026-rules/",
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/",
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "Cl0p",
+    "category": "extortion",
+    "model": "mass exploitation data-theft extortion",
+    "origin_assessed": "Russian-speaking (researcher/press consensus)",
+    "au_victims": [
+      "Worley (Nov 2025, Oracle EBS wave; no impact found by company)",
+      "9 clients of two Australian IT providers (Jan 2026)"
+    ],
+    "sectors": [
+      "engineering",
+      "MSP clients",
+      "consulting",
+      "industrial"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active in campaign bursts (13 AU listings 2026; Windchill campaign Jul 2026)",
+    "attribution_confidence": "self-claimed; researcher",
+    "law_enforcement_action": "Infrastructure provider Media Land sanctioned Nov 2025 (AFP names Cl0p as a user)",
+    "sources": [
+      "https://www.cyberdaily.au/security/12940-exclusive-sydney-headquartered-engineering-firm-worley-listed-by-cl0p-extortion-gang",
+      "https://www.cyberdaily.au/security/13172-exclusive-cl0p-cyber-extortion-group-targets-australian-it-providers-clients",
+      "https://www.dragos.com/blog/dragos-industrial-ransomware-analysis-q3-2026",
+      "https://www.afp.gov.au/news-centre/media-release/afp-supports-government-sanctions-two-dark-web-services-and-their"
+    ]
+  },
+  {
+    "actor": "INC Ransom",
+    "category": "ransomware",
+    "model": "RaaS with affiliates",
+    "origin_assessed": null,
+    "au_victims": [
+      "unnamed Australian listings (9 in 2026)"
+    ],
+    "sectors": [
+      "critical infrastructure",
+      "health (regional)"
+    ],
+    "first_seen_au": "2025",
+    "status_2026": "active",
+    "attribution_confidence": "government (ASD/NCSC NZ/CERT Tonga advisory Mar 2026)",
+    "law_enforcement_action": "Joint advisory Mar 2026",
+    "sources": [
+      "https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf",
+      "https://www.ncsc.govt.nz/alerts/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks/",
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "Storm Ransomware",
+    "category": "ransomware",
+    "model": "ransomware",
+    "origin_assessed": null,
+    "au_victims": [
+      "Ramsey Bros",
+      "Sharp Motor Group",
+      "Westco Motors",
+      "Agrimac",
+      "3-point Australia"
+    ],
+    "sectors": [
+      "agriculture",
+      "motor dealers"
+    ],
+    "first_seen_au": "2026-08",
+    "status_2026": "active Aug-Sep 2026 only (10 AU listings)",
+    "attribution_confidence": "self-claimed; researcher (Group-IB)",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.group-ib.com/resources/research-hub/aunz-threat-landscape-report-august-2026/",
+      "https://www.cyberdaily.au/security/14072-exclusive-ransomware-newcomers-list-south-australia-s-ramsey-bros-as-hacking-victim",
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "Scattered Spider / ShinyHunters / Scattered Lapsus$ Hunters",
+    "category": "extortion",
+    "model": "extortion-only, social engineering-led (help desk, third-party SaaS)",
+    "origin_assessed": "English-speaking youth collective ('The Com') - US/UK (press)",
+    "au_victims": [
+      "Qantas (Jul 2025; ~5.7M customers; leaked Oct 2025)"
+    ],
+    "sectors": [
+      "aviation"
+    ],
+    "first_seen_au": "2025-07",
+    "status_2026": "fragmented but persistent",
+    "attribution_confidence": "self-claimed; press; government advisory on TTPs (ASD 30 Jul 2025)",
+    "law_enforcement_action": "NSW Supreme Court injunction (civil); no Australian arrest located",
+    "sources": [
+      "https://therecord.media/qantas-cybercriminals-stolen-data",
+      "https://www.theguardian.com/business/2025/oct/08/qantas-among-nearly-40-companies-facing-ransom-demand-from-hacker-group",
+      "https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf"
+    ]
+  },
+  {
+    "actor": "Termite",
+    "category": "ransomware",
+    "model": "ransomware",
+    "origin_assessed": null,
+    "au_victims": [
+      "Genea IVF (Feb 2025)"
+    ],
+    "sectors": [
+      "health"
+    ],
+    "first_seen_au": "2025-02",
+    "status_2026": "unknown",
+    "attribution_confidence": "self-claimed; press",
+    "law_enforcement_action": "Civil injunction obtained by victim (press)",
+    "sources": [
+      "https://techcrunch.com/2025/02/26/hackers-publish-sensitive-patient-data-allegedly-stolen-from-australian-ivf-provider-genea",
+      "https://therecord.media/genea-australia-confirms-hackers-accessed-patient-data"
+    ]
+  },
+  {
+    "actor": "Akira",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": null,
+    "au_victims": [
+      "Watkins Steel (2025)",
+      "Toga (2025)",
+      "LeasePlus (2025)"
+    ],
+    "sectors": [
+      "construction",
+      "property",
+      "engineering",
+      "finance"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active globally (462 posts 2026)",
+    "attribution_confidence": "self-claimed; press",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.cyberdaily.au/security/11912-exclusive-aussie-property-developer-toga-listed-as-ransomware-victim-on-akira-leak-site",
+      "https://www.cyberdaily.au/security/12402-exclusive-akira-claims-successful-hack-of-leaseplus",
+      "https://www.webberinsurance.com.au/data-breaches-list",
+      "https://www.stingrai.io/blog/ransomware-leak-site-statistics-2026"
+    ]
+  },
+  {
+    "actor": "Medusa",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": null,
+    "au_victims": [
+      "Ardex Australia (2025)",
+      "The Oscars Group (2025)"
+    ],
+    "sectors": [
+      "manufacturing",
+      "hospitality"
+    ],
+    "first_seen_au": null,
+    "status_2026": "unknown",
+    "attribution_confidence": "self-claimed; press",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.cyberdaily.au/security/11657-exclusive-ardex-australia-cyber-attack-claimed-by-medusa-ransomware",
+      "https://www.cyberdaily.au/security/12883-exclusive-hospitality-giant-the-oscars-group-listed-by-medusa-ransomware"
+    ]
+  },
+  {
+    "actor": "Play (Playcrypt)",
+    "category": "ransomware",
+    "model": "ransomware",
+    "origin_assessed": null,
+    "au_victims": [
+      "ARRB Group (2026)"
+    ],
+    "sectors": [
+      "transport research"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active (255 global posts 2026)",
+    "attribution_confidence": "self-claimed; government advisory (ASD co-signed update 5 Jun 2025)",
+    "law_enforcement_action": "Advisory; hosting provider Media Land sanctioned Nov 2025",
+    "sources": [
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025",
+      "https://www.cyber.gov.au/advisory/stopransomware-play-ransomware",
+      "https://home.treasury.gov/news/press-releases/sb0319",
+      "https://www.ransomware.live/country/AU"
+    ]
+  },
+  {
+    "actor": "Rhysida",
+    "category": "ransomware",
+    "model": "RaaS",
+    "origin_assessed": null,
+    "au_victims": [
+      "SIA Medical Centre (Aug 2026; 6 BTC asking price)"
+    ],
+    "sectors": [
+      "health"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active",
+    "attribution_confidence": "self-claimed",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/",
+      "https://www.cyberdaily.au/security/14058-exclusive-sia-medical-centre-confirms-it-is-investigating-cyber-incident-involving-patient-data"
+    ]
+  },
+  {
+    "actor": "SafePay",
+    "category": "ransomware",
+    "model": "ransomware",
+    "origin_assessed": null,
+    "au_victims": [],
+    "sectors": [
+      "mixed"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active (5.6% of AU claims Sep-Dec 2026)",
+    "attribution_confidence": "self-claimed; US-led advisory mentions Australia",
+    "law_enforcement_action": "CISA/FBI-led advisory AA26-293A (Oct 2026); ASD not an author",
+    "sources": [
+      "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/"
+    ]
+  },
+  {
+    "actor": "2027 Dataleaks",
+    "category": "extortion",
+    "model": "extortion-only, phone-based IT-support social engineering",
+    "origin_assessed": "researcher-assessed link to Silent Ransom Group (Luna Moth/Chatty Spider)",
+    "au_victims": [
+      "Monash IVF",
+      "Everlight Radiology",
+      "4Cyte",
+      "Cabrini Health",
+      "Latrobe Community Health Service",
+      "Regis Healthcare",
+      "ForHealth Group",
+      "Estia Health",
+      "Albury Wodonga Health",
+      "Mind Australia"
+    ],
+    "sectors": [
+      "health",
+      "aged care",
+      "legal",
+      "brokerage"
+    ],
+    "first_seen_au": "2026-11",
+    "status_2026": "active, deadlines 11-14 Dec 2026",
+    "attribution_confidence": "self-claimed; researcher (NSB Cyber, DomainTools) for SRG link",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078",
+      "https://www.rstcloud.com/australia-cyber-incidents-september-december-2026/"
+    ]
+  },
+  {
+    "actor": "KrimCo",
+    "category": "extortion",
+    "model": "forum data seller",
+    "origin_assessed": null,
+    "au_victims": [
+      "Woolworths Group (Dec 2026, claim unconfirmed by Woolworths)"
+    ],
+    "sectors": [
+      "retail"
+    ],
+    "first_seen_au": "2026-12",
+    "status_2026": "active",
+    "attribution_confidence": "self-claimed",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/"
+    ]
+  },
+  {
+    "actor": "Nova",
+    "category": "ransomware",
+    "model": "ransomware/extortion",
+    "origin_assessed": null,
+    "au_victims": [
+      "state government (Jun 2026, disputed)",
+      "state rural fire service (Jun 2026, narrower ICT incident confirmed)"
+    ],
+    "sectors": [
+      "government",
+      "emergency services"
+    ],
+    "first_seen_au": "2026-06",
+    "status_2026": "unknown",
+    "attribution_confidence": "self-claimed (disputed)",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "Media Land LLC / ML.Cloud LLC",
+    "category": "enabler",
+    "model": "bulletproof hosting",
+    "origin_assessed": "Russia",
+    "au_victims": [],
+    "sectors": [
+      "infrastructure for ransomware (LockBit, BlackSuit, Cl0p), DDoS, banking malware"
+    ],
+    "first_seen_au": null,
+    "status_2026": "sanctioned",
+    "attribution_confidence": "government",
+    "law_enforcement_action": "Sanctioned by Australia/US/UK 20 Nov 2025 (Operation Aquila); fifth Australian cyber sanction",
+    "sources": [
+      "https://www.afp.gov.au/news-centre/media-release/afp-supports-government-sanctions-two-dark-web-services-and-their",
+      "https://home.treasury.gov/news/press-releases/sb0319",
+      "https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf"
+    ]
+  },
+  {
+    "actor": "Zservers",
+    "category": "enabler",
+    "model": "bulletproof hosting",
+    "origin_assessed": "Russia",
+    "au_victims": [],
+    "sectors": [
+      "infrastructure for LockBit"
+    ],
+    "first_seen_au": null,
+    "status_2026": "sanctioned",
+    "attribution_confidence": "government",
+    "law_enforcement_action": "Sanctioned by Australia/US/UK Feb 2025",
+    "sources": [
+      "https://www.techmonitor.ai/technology/cybersecurity/us-uk-australia-zservers-sanctions",
+      "https://www.chainalysis.com/blog/ofac-sanctions-zservers-ransomware-attacks-lockbit-february-2025/"
+    ]
+  },
+  {
+    "actor": "Evil Corp",
+    "category": "enabler",
+    "model": "malware/ransomware crew",
+    "origin_assessed": "Russia",
+    "au_victims": [],
+    "sectors": [
+      "multiple incl. health"
+    ],
+    "first_seen_au": null,
+    "status_2026": "sanctioned",
+    "attribution_confidence": "government",
+    "law_enforcement_action": "Three members sanctioned by Australia Oct 2024",
+    "sources": [
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025"
+    ]
+  },
+  {
+    "actor": "LabHost",
+    "category": "enabler",
+    "model": "phishing-as-a-service",
+    "origin_assessed": null,
+    "au_victims": [
+      ">94,000 Australians' credentials"
+    ],
+    "sectors": [
+      "individuals",
+      "banking"
+    ],
+    "first_seen_au": null,
+    "status_2026": "dismantled (Apr 2024)",
+    "attribution_confidence": "government",
+    "law_enforcement_action": "AFP Operation Nebulae 17 Apr 2024: 5 arrests in Australia, 2 charged with cyber offences",
+    "sources": [
+      "https://afp.gov.au/news-centre/media-release/global-sting-sees-australian-offenders-arrested-cybercrime-and-phishing"
+    ]
+  },
+  {
+    "actor": "TeamPCP",
+    "category": "enabler",
+    "model": "supply-chain credential theft collective",
+    "origin_assessed": "includes Australian-based suspects (government)",
+    "au_victims": [],
+    "sectors": [
+      "software supply chain (global)"
+    ],
+    "first_seen_au": null,
+    "status_2026": "two suspects arrested Aug 2026",
+    "attribution_confidence": "government (AFP/FBI)",
+    "law_enforcement_action": "Two WA men (21, 23) arrested 26 Aug 2026; 14 charges",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/security/australia-arrests-alleged-teampcp-hackers-behind-supply-chain-attacks/amp/"
+    ]
+  },
+  {
+    "actor": "Infostealer malware and log markets (generic)",
+    "category": "enabler",
+    "model": "malware-as-a-service and credential markets",
+    "origin_assessed": null,
+    "au_victims": [
+      ">30,000 Australians' banking credentials (Dvuln, 2021-2025)",
+      "credentials tied to 111 of 250 leading AU organisations listed for sale (Brandefense, Nov 2026)"
+    ],
+    "sectors": [
+      "banking",
+      "all sectors"
+    ],
+    "first_seen_au": null,
+    "status_2026": "rising (ASD Dec 2025)",
+    "attribution_confidence": "researcher; government warning",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.infosecurity-magazine.com/news/infostealers-harvest-banking/",
+      "https://www.cyber.gov.au/about-us/view-all-content/news/information-stealers-are-on-the-rise-are-you-at-risk",
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "NoName057(16)",
+    "category": "hacktivist",
+    "model": "DDoS (volunteer DDoSia platform)",
+    "origin_assessed": "pro-Russia",
+    "au_victims": [
+      "Department of Home Affairs, AAT, ImmiAccount (Oct 2023)"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "first_seen_au": "2023-10",
+    "status_2026": "active after Operation Eastwood",
+    "attribution_confidence": "self-claimed; press (outage confirmed)",
+    "law_enforcement_action": "Europol Operation Eastwood Jul 2025 (100+ servers seized, arrests in FR/ES/PL)",
+    "sources": [
+      "https://www.cyberdaily.au/government/9643-pro-russia-hacktivist-group-targets-australian-government-agencies-over-support-for-ukraine",
+      "https://www.imperva.com/blog/operation-eastwood-measuring-the-real-impact-on-noname05716"
+    ]
+  },
+  {
+    "actor": "Anonymous Sudan",
+    "category": "hacktivist",
+    "model": "DDoS (paid proxy infrastructure)",
+    "origin_assessed": "claimed Sudanese/Islamist; researcher assesses real chance of Russian state affiliation",
+    "au_victims": [
+      "24 claimed DDoS on aviation, health, education organisations (Mar-Apr 2023)"
+    ],
+    "sectors": [
+      "aviation",
+      "health",
+      "education"
+    ],
+    "first_seen_au": "2023-03",
+    "status_2026": "disrupted",
+    "attribution_confidence": "researcher (CyberCX)",
+    "law_enforcement_action": "US DOJ charged two Sudanese nationals Oct 2024",
+    "sources": [
+      "https://cybercx.com.au/blog/a-bear-in-wolfs-clothing/",
+      "https://www.theregister.com/2024/10/17/anonymous_sudan_arrests_charges/"
+    ]
+  },
+  {
+    "actor": "313 Team",
+    "category": "hacktivist",
+    "model": "DDoS",
+    "origin_assessed": "pro-Iran (Unit 42 via Brandefense)",
+    "au_victims": [
+      "federal government online service (Apr 2026 claim, unconfirmed)"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "first_seen_au": "2026-04",
+    "status_2026": "active",
+    "attribution_confidence": "self-claimed",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://brandefense.io/odin-research/country-reports/australia-2026/"
+    ]
+  },
+  {
+    "actor": "Pro-Russia hacktivists targeting OT (generic)",
+    "category": "hacktivist",
+    "model": "opportunistic OT access via exposed VNC; DDoS",
+    "origin_assessed": "pro-Russia (one group assessed as GRU-supported per joint advisory)",
+    "au_victims": [
+      "claimed access to an Australian wastewater/irrigation system (Feb 2026, allegation)"
+    ],
+    "sectors": [
+      "water",
+      "food and agriculture",
+      "energy"
+    ],
+    "first_seen_au": null,
+    "status_2026": "active",
+    "attribution_confidence": "government (joint advisory 10 Dec 2025); self-claimed for AU case",
+    "law_enforcement_action": "Joint advisory",
+    "sources": [
+      "https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf",
+      "https://www.aspistrategist.org.au/hacktivism-is-an-underestimated-threat-especially-in-geopolitical-crises/"
+    ]
+  },
+  {
+    "actor": "Iran-conflict-linked hacktivists (unnamed)",
+    "category": "hacktivist",
+    "model": "DoS",
+    "origin_assessed": "pro-Iran",
+    "au_victims": [
+      "a Zionist foundation and Victoria Police (Mar 2026)"
+    ],
+    "sectors": [
+      "community",
+      "law enforcement"
+    ],
+    "first_seen_au": "2026-03",
+    "status_2026": "active",
+    "attribution_confidence": "press/commentary",
+    "law_enforcement_action": null,
+    "sources": [
+      "https://www.aspistrategist.org.au/hacktivism-is-an-underestimated-threat-especially-in-geopolitical-crises/"
+    ]
+  }
+]

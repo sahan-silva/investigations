@@ -1,0 +1,1473 @@
+{
+ "meta": {
+  "compiled": "2026-12-10",
+  "notes": "status known = read in the primary document (via automated page/PDF text extraction); secondary = press/third-party analysis. null = not found. *_derived fields are arithmetic from published counts, not published figures."
+ },
+ "asd_annual": [
+  {
+   "fy": "2019-20",
+   "cybercrime_reports": 59806,
+   "cybercrime_reports_qualifier": "exact",
+   "report_frequency": "every 10 minutes",
+   "hotline_calls": null,
+   "incidents_responded": 2266,
+   "incidents_pct_change": null,
+   "critical_infrastructure": {
+    "pct": null,
+    "count": null,
+    "note": "Electricity, water, health, communications and education together ~35% of incidents (not a CI definition)"
+   },
+   "avg_cost_per_report_aud": {
+    "individual": null,
+    "small_business": null,
+    "medium_business": null,
+    "large_business": null,
+    "all_business": null
+   },
+   "top_cybercrime_types": [
+    {
+     "type": "Fraud",
+     "pct": 39.86
+    },
+    {
+     "type": "Identity crime",
+     "pct": 32.4
+    },
+    {
+     "type": "Cyber abuse",
+     "pct": 22.15
+    }
+   ],
+   "ransomware_incidents": null,
+   "ransomware_pct_incidents": null,
+   "notifications_to_entities": null,
+   "ddos_incidents": null,
+   "top_sectors": [
+    {
+     "sector": "Commonwealth, state and territory governments",
+     "pct": 35.4
+    }
+   ],
+   "source": "https://www.cyber.gov.au/sites/default/files/2023-03/ACSC-Annual-Cyber-Threat-Report-2019-20.pdf",
+   "status": "known",
+   "notes": "Fraud share printed as 39.86% in text and 39.68% in Figure 6. Categories are ReportCyber categories, not comparable with later 'identity fraud/online shopping/online banking' taxonomy."
+  },
+  {
+   "fy": "2020-21",
+   "cybercrime_reports": 67500,
+   "cybercrime_reports_qualifier": "over",
+   "report_frequency": "every 8 minutes",
+   "hotline_calls": null,
+   "incidents_responded": 1630,
+   "incidents_pct_change": -28,
+   "critical_infrastructure": {
+    "pct": 25,
+    "count": null,
+    "note": "'approximately one quarter' of incidents"
+   },
+   "avg_cost_per_report_aud": {
+    "individual": null,
+    "small_business": null,
+    "medium_business": null,
+    "large_business": null,
+    "all_business": null
+   },
+   "self_reported_losses_total_aud": 33000000000,
+   "bec_losses_aud": 81450000,
+   "top_cybercrime_types": [
+    {
+     "type": "Fraud",
+     "pct": 23
+    },
+    {
+     "type": "Shopping",
+     "pct": 17
+    },
+    {
+     "type": "Online banking",
+     "pct": 12
+    },
+    {
+     "type": "Identity theft",
+     "pct": 7
+    },
+    {
+     "type": "BEC",
+     "pct": 7
+    }
+   ],
+   "ransomware_incidents": 160,
+   "ransomware_reports_cybercrime": 500,
+   "ransomware_pct_incidents": null,
+   "notifications_to_entities": null,
+   "ddos_incidents": null,
+   "top_sectors": null,
+   "source": "https://www.cyber.gov.au/sites/default/files/2023-03/ACSC%20Annual%20Cyber%20Threat%20Report%20-%202020-2021.pdf",
+   "status": "known",
+   "notes": "Incidents 'approximately 1,630'; ransomware 'nearly 500' ReportCyber reports and 'about 160' incidents; self-reported losses 'more than $33 billion' (ACSC caveat: not verified)."
+  },
+  {
+   "fy": "2021-22",
+   "cybercrime_reports": 76000,
+   "cybercrime_reports_qualifier": "over",
+   "cybercrime_reports_pct_change": 13,
+   "report_frequency": "every 7 minutes",
+   "hotline_calls": 25000,
+   "hotline_calls_per_day": 69,
+   "incidents_responded": 1100,
+   "incidents_pct_change": -36,
+   "critical_infrastructure": {
+    "pct": 8,
+    "count": 95
+   },
+   "avg_cost_per_report_aud": {
+    "individual": null,
+    "small_business": 39000,
+    "medium_business": 88000,
+    "large_business": 62000,
+    "all_business": null,
+    "note": "'over' values; called 'average loss'; business average up 14%"
+   },
+   "bec_losses_aud": 98000000,
+   "top_cybercrime_types": [
+    {
+     "type": "Online fraud",
+     "pct": 27
+    },
+    {
+     "type": "Online shopping",
+     "pct": 14
+    },
+    {
+     "type": "Online banking",
+     "pct": 13
+    }
+   ],
+   "ransomware_incidents": 135,
+   "ransomware_reports_cybercrime": 447,
+   "ransomware_pct_incidents": null,
+   "notifications_to_entities": null,
+   "ransomware_notifications": 148,
+   "ddos_incidents": null,
+   "top_sectors": [
+    {
+     "sector": "Health care and social assistance (top non-government)",
+     "pct": null
+    }
+   ],
+   "source": "https://www.cyber.gov.au/about-us/reports-and-statistics/acsc-annual-cyber-threat-report-july-2021-june-2022",
+   "status": "known",
+   "notes": "Hotline 'more than 25,000'; reports 'over 76,000'."
+  },
+  {
+   "fy": "2022-23",
+   "cybercrime_reports": 94000,
+   "cybercrime_reports_qualifier": "nearly",
+   "cybercrime_reports_pct_change": 23,
+   "report_frequency": "every 6 minutes",
+   "hotline_calls": 33000,
+   "hotline_calls_per_day": 90,
+   "hotline_pct_change": 32,
+   "incidents_responded": 1100,
+   "incidents_pct_change": null,
+   "critical_infrastructure": {
+    "pct": null,
+    "count": 143,
+    "note": "incidents reported by self-identified CI entities, up from 95"
+   },
+   "avg_cost_per_report_aud": {
+    "individual": null,
+    "small_business": 46000,
+    "medium_business": 97200,
+    "large_business": 71600,
+    "all_business": null,
+    "note": "overall up 14%"
+   },
+   "bec_losses_aud": 80000000,
+   "top_cybercrime_types": [
+    {
+     "type": "Individuals: identity fraud, online banking fraud, online shopping fraud (no %)",
+     "pct": null
+    },
+    {
+     "type": "Businesses: email compromise, BEC fraud, online banking fraud (no %)",
+     "pct": null
+    }
+   ],
+   "ransomware_incidents": 118,
+   "ransomware_pct_incidents": 10,
+   "notifications_to_entities": null,
+   "ransomware_notifications": 158,
+   "ddos_incidents": 79,
+   "top_sectors": [
+    {
+     "sector": "Federal Government",
+     "pct": 30.7
+    },
+    {
+     "sector": "State and local government",
+     "pct": 12.9
+    },
+    {
+     "sector": "Professional, scientific and technical services",
+     "pct": 6.9
+    }
+   ],
+   "source": "https://www.cyber.gov.au/about-us/reports-and-statistics/asd-cyber-threat-report",
+   "status": "known",
+   "notes": "Hotline 'over 33,000'; BEC losses 'almost $80 million'."
+  },
+  {
+   "fy": "2023-24",
+   "cybercrime_reports": 87400,
+   "cybercrime_reports_qualifier": "over",
+   "cybercrime_reports_pct_change": -7,
+   "report_frequency": "every 6 minutes",
+   "hotline_calls": 36700,
+   "hotline_calls_per_day": 100,
+   "hotline_pct_change": 12,
+   "incidents_responded": 1129,
+   "incidents_pct_change": null,
+   "critical_infrastructure": {
+    "pct": 11,
+    "count": 128
+   },
+   "avg_cost_per_report_aud": {
+    "individual": 30700,
+    "small_business": 49600,
+    "medium_business": 62800,
+    "large_business": 63600,
+    "all_business": null,
+    "note": "individual +17%, small +8%, medium -35%, large -11%; business overall -8%"
+   },
+   "top_cybercrime_types": [
+    {
+     "type": "Individuals: identity fraud",
+     "pct": 26
+    },
+    {
+     "type": "Individuals: online shopping fraud",
+     "pct": 15
+    },
+    {
+     "type": "Individuals: online banking fraud",
+     "pct": 12
+    },
+    {
+     "type": "Business: email compromise",
+     "pct": 20
+    },
+    {
+     "type": "Business: online banking fraud",
+     "pct": 13
+    },
+    {
+     "type": "Business: BEC fraud",
+     "pct": 13
+    }
+   ],
+   "ransomware_incidents": 121,
+   "ransomware_pct_incidents": 11,
+   "notifications_to_entities": 930,
+   "ci_notifications": 90,
+   "ddos_incidents": 53,
+   "top_sectors": null,
+   "source": "https://www.cyber.gov.au/about-us/view-all-content/reports-and-statistics/annual-cyber-threat-report-2023-2024",
+   "status": "known",
+   "notes": "Total incidents 1,129 from Figure 1 of PDF https://www.cyber.gov.au/sites/default/files/2024-11/asd-cyber-threat-report-2024.pdf; top-10 sector chart text could not be reliably paired with percentages."
+  },
+  {
+   "fy": "2024-25",
+   "cybercrime_reports": 84700,
+   "cybercrime_reports_qualifier": "over",
+   "cybercrime_reports_pct_change": -3,
+   "report_frequency": "every 6 minutes",
+   "hotline_calls": 42500,
+   "hotline_calls_per_day": 116,
+   "hotline_pct_change": 16,
+   "incidents_responded": 1253,
+   "incidents_pct_change": 11,
+   "critical_infrastructure": {
+    "pct": 13,
+    "count": null
+   },
+   "avg_cost_per_report_aud": {
+    "individual": 33000,
+    "small_business": 56600,
+    "medium_business": 97200,
+    "large_business": 202700,
+    "all_business": 80850,
+    "note": "individual +8%, small +14%, medium +55%, large +219%, all business +50%"
+   },
+   "top_cybercrime_types": [
+    {
+     "type": "Individuals: identity fraud",
+     "pct": 30
+    },
+    {
+     "type": "Individuals: online shopping fraud",
+     "pct": 13
+    },
+    {
+     "type": "Individuals: online banking fraud",
+     "pct": 10
+    },
+    {
+     "type": "Business: email compromise (no financial loss)",
+     "pct": 19
+    },
+    {
+     "type": "Business: BEC fraud with financial loss",
+     "pct": 15
+    },
+    {
+     "type": "Business: identity fraud",
+     "pct": 11
+    }
+   ],
+   "ransomware_incidents": 138,
+   "ransomware_pct_incidents": 11,
+   "notifications_to_entities": 1700,
+   "ci_notifications": 190,
+   "ddos_incidents": 200,
+   "top_sectors": [
+    {
+     "sector": "Federal Government",
+     "pct": 32
+    },
+    {
+     "sector": "State and local government",
+     "pct": 14
+    },
+    {
+     "sector": "Financial and insurance services",
+     "pct": 7
+    },
+    {
+     "sector": "Health care and social assistance",
+     "pct": 6
+    },
+    {
+     "sector": "Information media and telecommunications",
+     "pct": 6
+    },
+    {
+     "sector": "Professional, scientific and technical services",
+     "pct": 6
+    },
+    {
+     "sector": "Transport, postal and warehousing",
+     "pct": 5
+    },
+    {
+     "sector": "Education and training",
+     "pct": 5
+    },
+    {
+     "sector": "Construction",
+     "pct": 3
+    },
+    {
+     "sector": "Retail trade",
+     "pct": 3
+    }
+   ],
+   "source": "https://www.cyber.gov.au/about-us/view-all-content/reports-and-statistics/annual-cyber-threat-report-2024-2025",
+   "status": "known",
+   "notes": "Incidents 'over 1,200' (chart 1,253). Notifications 'more than 1,700' (+83%); DDoS 'more than 200' (+280%)."
+  },
+  {
+   "fy": "2025-26",
+   "cybercrime_reports": 82000,
+   "cybercrime_reports_qualifier": "over",
+   "cybercrime_reports_pct_change": null,
+   "report_frequency": "every 6 minutes",
+   "hotline_calls": 37500,
+   "hotline_calls_per_day": 102,
+   "hotline_pct_change": -12,
+   "incidents_responded": 1524,
+   "incidents_pct_change": 20,
+   "critical_infrastructure": {
+    "pct": 10,
+    "count": 154
+   },
+   "avg_cost_per_report_aud": {
+    "individual": 33000,
+    "small_business": 55400,
+    "medium_business": 141300,
+    "large_business": 148100,
+    "all_business": 93500,
+    "note": "individual consistent; small consistent; medium +45%; large -27%; all business +16%"
+   },
+   "top_cybercrime_types": [
+    {
+     "type": "Identity fraud (top reported; down 18%)",
+     "pct": null
+    }
+   ],
+   "ransomware_incidents": 139,
+   "ransomware_pct_incidents": null,
+   "notifications_to_entities": 4400,
+   "ddos_incidents": 80,
+   "top_sectors": [
+    {
+     "sector": "Federal Government",
+     "pct": 32
+    },
+    {
+     "sector": "State and Local Government",
+     "pct": 16
+    },
+    {
+     "sector": "Health Care and Social Assistance",
+     "pct": 7
+    },
+    {
+     "sector": "Professional, Scientific and Technical Services",
+     "pct": 6
+    },
+    {
+     "sector": "Financial and Insurance Services",
+     "pct": 6
+    },
+    {
+     "sector": "Information Media and Telecommunications",
+     "pct": 5
+    },
+    {
+     "sector": "Education and Training",
+     "pct": 4
+    },
+    {
+     "sector": "Manufacturing",
+     "pct": 4
+    },
+    {
+     "sector": "Construction",
+     "pct": 3
+    },
+    {
+     "sector": "Retail Trade",
+     "pct": 3
+    }
+   ],
+   "source": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review",
+   "status": "known",
+   "notes": "Total incidents 1,524 (Figure 1). Notifications 'more than 4,400' (+~80%): >2,200 individual + collective to >2,100 entities; 362 incidents identified following proactive notification. DDoS 'more than 80' (-60%+). CI count 154 (10%) and ransomware/data breach figures read via full report text https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf. Incident categorisation method revised in FY2025-26."
+  }
+ ],
+ "oaic_ndb": [
+  {
+   "period": "2020-H1",
+   "label": "Jan-Jun 2020",
+   "total": 518,
+   "malicious_count": 317,
+   "malicious_pct": 61,
+   "human_error_count": 176,
+   "human_error_pct": 34,
+   "system_fault_count": 25,
+   "system_fault_pct": 5,
+   "cyber_incidents": 218,
+   "cyber_subtypes": {
+    "phishing": 78,
+    "compromised_credentials_unknown": 55,
+    "ransomware": 33,
+    "hacking": 29,
+    "brute_force_pct": 6,
+    "malware_pct": 4
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 115
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 75
+    },
+    {
+     "sector": "Education",
+     "count": 44
+    },
+    {
+     "sector": "Insurance",
+     "count": 35
+    },
+    {
+     "sector": "Legal, accounting & management services",
+     "count": 26
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 84,
+    "financial": 37,
+    "health": 26,
+    "tfn": 17
+   },
+   "breaches_over_1m": null,
+   "identified_within_30d_pct": 77,
+   "notified_within_30d_pct": 74,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-januaryjune-2020",
+   "status": "known"
+  },
+  {
+   "period": "2020-H2",
+   "label": "Jul-Dec 2020",
+   "total": 539,
+   "malicious_count": 310,
+   "malicious_pct": 58,
+   "human_error_count": 204,
+   "human_error_pct": 38,
+   "system_fault_count": 25,
+   "system_fault_pct": 5,
+   "cyber_incidents": 212,
+   "cyber_subtypes_pct": {
+    "phishing": 25,
+    "compromised_credentials_unknown": 25,
+    "ransomware": 17,
+    "hacking": 14,
+    "brute_force": 8,
+    "malware": 7
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 123
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 80
+    },
+    {
+     "sector": "Education",
+     "count": 40
+    },
+    {
+     "sector": "Legal, accounting & management services",
+     "count": 38
+    },
+    {
+     "sector": "Australian Government",
+     "count": 33
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 91,
+    "identity": 45,
+    "financial": 40,
+    "health": 26,
+    "tfn": 18
+   },
+   "breaches_over_1m": 4,
+   "identified_within_30d_pct": 75,
+   "notified_within_30d_pct": 78,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-julydecember-2020",
+   "status": "known"
+  },
+  {
+   "period": "2021-H1",
+   "label": "Jan-Jun 2021",
+   "total": 446,
+   "malicious_count": 289,
+   "malicious_pct": 65,
+   "human_error_count": 134,
+   "human_error_pct": 30,
+   "system_fault_count": 23,
+   "system_fault_pct": 5,
+   "cyber_incidents": 192,
+   "cyber_subtypes_pct": {
+    "phishing": 30,
+    "compromised_credentials_unknown": 27,
+    "ransomware": 24,
+    "hacking": 9,
+    "brute_force": 5,
+    "malware": 5
+   },
+   "cyber_subtypes": {
+    "ransomware": 46
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 85
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 57
+    },
+    {
+     "sector": "Legal, accounting & management services",
+     "count": 35
+    },
+    {
+     "sector": "Australian Government",
+     "count": 34
+    },
+    {
+     "sector": "Insurance",
+     "count": 34
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 91,
+    "identity": 55,
+    "financial": 43
+   },
+   "breaches_over_1m": 3,
+   "identified_within_30d_pct": 81,
+   "notified_within_30d_pct": 72,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-januaryjune-2021",
+   "status": "known"
+  },
+  {
+   "period": "2021-H2",
+   "label": "Jul-Dec 2021",
+   "total": 464,
+   "malicious_count": 256,
+   "malicious_pct": 55,
+   "human_error_count": 190,
+   "human_error_pct": 41,
+   "system_fault_count": 18,
+   "system_fault_pct": 4,
+   "cyber_incidents": 173,
+   "cyber_subtypes": {
+    "phishing": 55,
+    "compromised_credentials_unknown": 48,
+    "ransomware": 40
+   },
+   "cyber_subtypes_pct": {
+    "hacking": 8,
+    "brute_force": 5,
+    "malware": 3
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 83
+    },
+    {
+     "sector": "Finance",
+     "count": 56
+    },
+    {
+     "sector": "Legal, accounting & management services",
+     "count": 51
+    },
+    {
+     "sector": "Personal services",
+     "count": 36
+    },
+    {
+     "sector": "Insurance",
+     "count": 32
+    },
+    {
+     "sector": "Education",
+     "count": 32
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 85,
+    "identity": 40,
+    "financial": 39
+   },
+   "breaches_over_1m": 1,
+   "identified_within_30d_pct": 80,
+   "notified_within_30d_pct": 72,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-july-to-december-2021",
+   "status": "known",
+   "notes": "Report gives 72% (eligible breaches) and 75% (all incidents) for notification within 30 days."
+  },
+  {
+   "period": "2022-H1",
+   "label": "Jan-Jun 2022",
+   "total": 396,
+   "malicious_count": 250,
+   "malicious_pct": 63,
+   "human_error_count": 131,
+   "human_error_pct": 33,
+   "system_fault_count": 15,
+   "system_fault_pct": 4,
+   "cyber_incidents": 162,
+   "cyber_subtypes": {
+    "ransomware": 51,
+    "phishing": 42,
+    "compromised_credentials_unknown": 40,
+    "hacking": 13,
+    "malware": 9,
+    "brute_force": 5
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 79
+    },
+    {
+     "sector": "Finance",
+     "count": 52
+    },
+    {
+     "sector": "Education",
+     "count": 35
+    },
+    {
+     "sector": "Legal, accounting and management services",
+     "count": 26
+    },
+    {
+     "sector": "Recruitment agencies",
+     "count": 25
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 84,
+    "identity": 55,
+    "financial": 37
+   },
+   "breaches_over_1m": 4,
+   "identified_within_30d_pct": 78,
+   "notified_within_30d_pct": 71,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-january-to-june-2022",
+   "status": "known",
+   "notes": "4 breaches 1M-10M individuals worldwide; 1 affecting 1M-10M Australians."
+  },
+  {
+   "period": "2022-H2",
+   "label": "Jul-Dec 2022",
+   "total": 497,
+   "malicious_count": 350,
+   "malicious_pct": 70,
+   "human_error_count": 123,
+   "human_error_pct": 25,
+   "system_fault_count": 24,
+   "system_fault_pct": 5,
+   "cyber_incidents": 222,
+   "cyber_subtypes": {
+    "ransomware": 64,
+    "compromised_credentials_unknown": 59,
+    "phishing": 52,
+    "brute_force": 21,
+    "hacking": 17,
+    "malware": 9
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 71
+    },
+    {
+     "sector": "Finance",
+     "count": 68
+    },
+    {
+     "sector": "Insurance",
+     "count": 42
+    },
+    {
+     "sector": "Legal, accounting and management services",
+     "count": 37
+    },
+    {
+     "sector": "Recruitment agencies",
+     "count": 35
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 88,
+    "identity": 60,
+    "financial": 41
+   },
+   "breaches_over_1m": 5,
+   "identified_within_30d_pct": 77,
+   "notified_within_30d_pct": 71,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-july-to-december-2022",
+   "status": "known",
+   "notes": "Period includes Optus and Medibank breaches."
+  },
+  {
+   "period": "2023-H1",
+   "label": "Jan-Jun 2023",
+   "total": 409,
+   "malicious_count": 288,
+   "malicious_pct": 70,
+   "human_error_count": 107,
+   "human_error_pct": 26,
+   "system_fault_count": null,
+   "system_fault_pct": 3,
+   "cyber_incidents": 172,
+   "cyber_subtypes": {
+    "ransomware": 53,
+    "compromised_credentials_unknown": 50,
+    "phishing": 33,
+    "hacking": 16,
+    "malware": 13,
+    "brute_force": 7
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 63
+    },
+    {
+     "sector": "Finance",
+     "count": 54
+    },
+    {
+     "sector": "Recruitment agencies",
+     "count": 33
+    },
+    {
+     "sector": "Legal, accounting and management services",
+     "count": 26
+    },
+    {
+     "sector": "Insurance",
+     "count": 25
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 87,
+    "identity": 64,
+    "financial": 40
+   },
+   "breaches_over_1m": 3,
+   "identified_within_30d_pct": 78,
+   "notified_within_30d_pct": 74,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-january-to-june-2023",
+   "status": "known"
+  },
+  {
+   "period": "2023-H2",
+   "label": "Jul-Dec 2023",
+   "total": 483,
+   "malicious_count": 322,
+   "malicious_pct": 67,
+   "human_error_count": 144,
+   "human_error_pct": 30,
+   "system_fault_count": 17,
+   "system_fault_pct": 4,
+   "cyber_incidents": 211,
+   "cyber_subtypes": {
+    "phishing": 59,
+    "ransomware": 57,
+    "compromised_credentials_unknown": 57,
+    "hacking": 22,
+    "malware": 10,
+    "brute_force": 7
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 104
+    },
+    {
+     "sector": "Finance",
+     "count": 49
+    },
+    {
+     "sector": "Insurance",
+     "count": 45
+    },
+    {
+     "sector": "Retail",
+     "count": 39
+    },
+    {
+     "sector": "Australian Government",
+     "count": 38
+    }
+   ],
+   "personal_info_pct": {
+    "contact": 88,
+    "identity": 63,
+    "health": 41
+   },
+   "breaches_over_1m": 2,
+   "identified_within_30d_pct": null,
+   "identified_within_10d_pct": 64,
+   "notified_within_30d_pct": 72,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-july-to-december-2023",
+   "status": "known",
+   "notes": "Ransomware 57 in text, 56 in Table 4. Total = 483 primary notifications."
+  },
+  {
+   "period": "2024-H1",
+   "label": "Jan-Jun 2024",
+   "total": 527,
+   "malicious_count": 354,
+   "malicious_pct": null,
+   "malicious_pct_derived": 67.2,
+   "human_error_count": 156,
+   "human_error_pct": 30,
+   "system_fault_count": null,
+   "system_fault_count_derived": 17,
+   "system_fault_pct": null,
+   "cyber_incidents": 201,
+   "cyber_subtypes": {
+    "phishing": 63,
+    "compromised_credentials_unknown": 49,
+    "ransomware": 49,
+    "brute_force": 16,
+    "hacking": 14,
+    "malware": 10
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 102
+    },
+    {
+     "sector": "Australian Government",
+     "count": 63
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 58
+    },
+    {
+     "sector": "Education",
+     "count": 44
+    },
+    {
+     "sector": "Retail",
+     "count": 29
+    }
+   ],
+   "personal_info_pct": null,
+   "breaches_over_1m": 1,
+   "identified_within_30d_pct": null,
+   "notified_within_30d_pct": null,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-january-to-june-2024",
+   "status": "known",
+   "notes": "Later revised: Jul-Dec 2024 report gives prior period as 518. Derived values = arithmetic from published counts."
+  },
+  {
+   "period": "2024-H2",
+   "label": "Jul-Dec 2024",
+   "total": 595,
+   "malicious_count": 404,
+   "malicious_pct": 69,
+   "human_error_count": 170,
+   "human_error_pct": null,
+   "human_error_pct_derived": 28.6,
+   "system_fault_count": null,
+   "system_fault_count_derived": 21,
+   "system_fault_pct": null,
+   "cyber_incidents": 247,
+   "cyber_subtypes": {
+    "phishing": 84,
+    "ransomware": 60,
+    "compromised_credentials_unknown": 51,
+    "hacking": 23,
+    "brute_force": 16,
+    "malware": 12
+   },
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 121
+    },
+    {
+     "sector": "Australian Government",
+     "count": 100
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 54
+    },
+    {
+     "sector": "Legal, accounting and management services",
+     "count": 36
+    },
+    {
+     "sector": "Retail",
+     "count": 34
+    }
+   ],
+   "personal_info_pct": null,
+   "breaches_over_1m": null,
+   "identified_within_30d_pct": 66,
+   "notified_within_10d_pct": 52,
+   "notified_within_30d_pct": null,
+   "source": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/notifiable-data-breaches-publications/notifiable-data-breaches-report-july-to-december-2024",
+   "status": "known",
+   "notes": "Phishing 84 in text, 85 in chart. Calendar 2024 total 1,112 (OAIC 2025 release). Last half-year narrative report; OAIC moved to dashboard/data.gov.au dataset from 2025."
+  },
+  {
+   "period": "2025-H1",
+   "label": "Jan-Jun 2025",
+   "total": 532,
+   "malicious_count": 308,
+   "malicious_pct": 59,
+   "human_error_count": 193,
+   "human_error_pct": 37,
+   "system_fault_count": null,
+   "system_fault_count_derived": 31,
+   "system_fault_pct": null,
+   "cyber_incidents": null,
+   "cyber_subtypes": null,
+   "top_sectors_pct": [
+    {
+     "sector": "Health",
+     "pct": 18
+    },
+    {
+     "sector": "Finance",
+     "pct": 14
+    },
+    {
+     "sector": "Australian Government",
+     "pct": 13
+    }
+   ],
+   "top_sectors": null,
+   "source": "https://www.oaic.gov.au/news/blog/latest-notifiable-data-breach-statistics-for-january-to-june-2025",
+   "status": "known",
+   "notes": "Dashboard-era release; down 10% on previous 6 months; avg individuals affected by cyber incidents just over 10,000."
+  },
+  {
+   "period": "2025-H2",
+   "label": "Jul-Dec 2025",
+   "total": 670,
+   "malicious_count": 405,
+   "malicious_pct": null,
+   "malicious_pct_derived": 60.4,
+   "human_error_count": 194,
+   "human_error_pct": null,
+   "system_fault_count": 35,
+   "system_fault_pct": null,
+   "cyber_incidents": 253,
+   "cyber_subtypes": null,
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 128
+    },
+    {
+     "sector": "Finance (incl. superannuation)",
+     "count": 83
+    },
+    {
+     "sector": "Business/professional associations",
+     "count": 72
+    },
+    {
+     "sector": "Australian Government",
+     "count": 51
+    },
+    {
+     "sector": "Personal services",
+     "count": 47
+    }
+   ],
+   "breach_size_bands": {
+    "1": 161,
+    "2-10": 98,
+    "11-100": 152,
+    "101-1000": 135,
+    "1001-5000": 55,
+    "5001-10000": 18,
+    "10001-25000": 11,
+    "25001-50000": 7,
+    "50001-100000": 7,
+    "100001-250000": 2,
+    "250001-500000": 0,
+    "500001-1000000": 2,
+    "1000001-10000000": 3,
+    "10000001+": 1,
+    "unknown": 18
+   },
+   "breaches_over_1m": 4,
+   "identified_within_10d_pct": 64.3,
+   "notified_within_10d_pct": 21.0,
+   "source": "https://privacy108.com.au/insights/data-breach-reporting-july-december-2025/",
+   "status": "secondary",
+   "notes": "Secondary analyses of OAIC data.gov.au spreadsheet (also https://www.peteraclarke.com.au/2026/07/13/privacy-commissioner-releases-report-on-data-breach-notifications-in-2025-no-surprises-an-all-time-high-and-those-are-just-the-data-breaches-reported/). OAIC's Jan-Jun 2026 release cites the prior period as 662; 1,205 (calendar 2025) minus 532 = 673. Personal services 47 vs 41 inconsistency. Calendar-2025 primary: 1,205 total, 716 malicious, top sectors health 225, financial 157, Aus Govt 118, business/professional associations 103, education 81, legal/accounting/management 81 (https://www.oaic.gov.au/news/media-centre/data-breach-notifications-increase-to-all-time-high-in-2025,-new-ndb-stats-show)."
+  },
+  {
+   "period": "2026-H1",
+   "label": "Jan-Jun 2026",
+   "total": 667,
+   "malicious_count": null,
+   "malicious_pct": null,
+   "human_error_count": null,
+   "human_error_pct": null,
+   "system_fault_count": null,
+   "system_fault_pct": null,
+   "cyber_incidents": null,
+   "cyber_subtypes": null,
+   "top_sectors": [
+    {
+     "sector": "Health service providers",
+     "count": 149
+    },
+    {
+     "sector": "Education",
+     "count": 85
+    },
+    {
+     "sector": "Business and professional associations",
+     "count": 79
+    },
+    {
+     "sector": "Financial services",
+     "count": 51
+    },
+    {
+     "sector": "Personal services",
+     "count": 51
+    }
+   ],
+   "breach_size_bands_change": {
+    "100000-250000": [
+     3,
+     6
+    ],
+    "500000-1000000": [
+     0,
+     3
+    ],
+    "over_1000000": [
+     4,
+     11
+    ]
+   },
+   "breaches_over_1m": 11,
+   "source": "https://www.oaic.gov.au/news/media-centre/large-scale-data-breaches-on-the-rise,-latest-oaic-statistics-reveal",
+   "status": "known",
+   "notes": "Released 26 Oct 2026. Malicious/criminal attacks 'leading cause' (no %). Health: 72 malicious, 62 human error. >half identified within 10 days."
+  }
+ ],
+ "scam_losses": [
+  {
+   "year": 2020,
+   "total_aud": 851000000,
+   "reports": 444000,
+   "scamwatch_losses_aud": 176000000,
+   "scamwatch_reports": null,
+   "by_type": {
+    "investment": 328000000,
+    "romance": 131000000,
+    "payment_redirection": 128000000,
+    "shopping": 62000000
+   },
+   "by_contact_scamwatch": null,
+   "source": "https://www.accc.gov.au/media-release/scammers-capitalise-on-pandemic-as-australians-lose-record-851-million-to-scams",
+   "status": "known",
+   "notes": "'more than 444,000 reports'; ACCC-era methodology (Scamwatch + ReportCyber + other agencies/banks)."
+  },
+  {
+   "year": 2021,
+   "total_aud": 1760000000,
+   "reports": 566648,
+   "scamwatch_losses_aud": 323700000,
+   "scamwatch_reports": 286622,
+   "by_type": {
+    "investment": 701000000,
+    "payment_redirection": 227000000,
+    "romance": 142000000,
+    "remote_access": 112000000
+   },
+   "by_contact_scamwatch": {
+    "phone": 100000000,
+    "social_networking": 56000000,
+    "internet": 52000000,
+    "email": 48000000,
+    "text": 10000000
+   },
+   "source": "https://www.scamwatch.gov.au/system/files/Targeting%20scams%20-%20report%20of%20the%20ACCC%20on%20scams%20activity%202021.pdf",
+   "status": "known",
+   "notes": "Headline 'over $2 billion' was an estimate adjusted for non-reporting; measured combined ~$1.8b. NASC 2025 trend chart shows $1.8b."
+  },
+  {
+   "year": 2022,
+   "total_aud": 3100000000,
+   "reports": 507000,
+   "scamwatch_losses_aud": null,
+   "scamwatch_reports": null,
+   "by_type": {
+    "investment": 1500000000,
+    "remote_access": 229200000,
+    "romance": 210200000,
+    "phishing": 157600000,
+    "payment_redirection": 224900000,
+    "other": 784000000
+   },
+   "by_contact_scamwatch": null,
+   "source": "https://www.scamwatch.gov.au/system/files/Targeting-scams-report-2023_0.pdf",
+   "status": "known",
+   "notes": "Figures as restated (adjusted) in the 2023 report; foreword cites $3.15b; reports ~507,000. Original 2022 report not opened."
+  },
+  {
+   "year": 2023,
+   "total_aud": 2741900000,
+   "reports": 601803,
+   "scamwatch_losses_aud": 476800000,
+   "scamwatch_reports": 301778,
+   "by_type": {
+    "investment": 1300000000,
+    "remote_access": 256000000,
+    "romance": 201100000,
+    "phishing": 137400000,
+    "payment_redirection": 91600000,
+    "other": 755900000
+   },
+   "by_contact_scamwatch": {
+    "phone": 116000000,
+    "social_media": 93500000,
+    "email": 80000000,
+    "internet": 69700000,
+    "mobile_apps": 64800000,
+    "text": 26900000,
+    "in_person": 21500000
+   },
+   "source": "https://www.scamwatch.gov.au/system/files/Targeting-scams-report-2023_0.pdf",
+   "status": "known"
+  },
+  {
+   "year": 2024,
+   "total_aud": 2030000000,
+   "reports": 494732,
+   "scamwatch_losses_aud": 318800000,
+   "scamwatch_reports": 249448,
+   "by_type": {
+    "investment": 945000000,
+    "romance": 156800000,
+    "payment_redirection": 152600000,
+    "remote_access": 106000000,
+    "phishing": 84500000,
+    "other": 582300000
+   },
+   "by_contact_scamwatch": {
+    "phone": 107200000,
+    "social_media": 69500000,
+    "email": 47600000,
+    "mobile_apps": 33300000,
+    "internet": 27200000,
+    "in_person": 18000000,
+    "text": 14000000
+   },
+   "source": "https://www.indue.com.au/wp-content/uploads/2025/08/targeting-scams-report-2024.pdf",
+   "status": "known",
+   "notes": "Third-party-hosted copy of the official NASC report (ACCC 03/25_25-10); official landing https://www.nasc.gov.au/reports-and-publications/targeting-scams. Combined -25.9%."
+  },
+  {
+   "year": 2025,
+   "total_aud": 2180000000,
+   "reports": 481523,
+   "reports_with_loss": 274577,
+   "scamwatch_losses_aud": 334800000,
+   "scamwatch_reports": 200675,
+   "by_type": {
+    "investment": 837700000,
+    "payment_redirection": 166800000,
+    "romance": 139900000,
+    "phishing": 97600000,
+    "remote_access": 69900000,
+    "other": 872100000
+   },
+   "by_contact_scamwatch": {
+    "online": 158500000,
+    "phone": 72500000,
+    "email": 57900000,
+    "in_person": 25300000,
+    "text": 17980000,
+    "mail": 2700000
+   },
+   "idcare": {
+    "reports": 47589,
+    "losses_aud": 535800000,
+    "reports_2024": 42193,
+    "losses_2024_aud": 513600000
+   },
+   "afcx": {
+    "reports": 202943,
+    "losses_aud": 842300000,
+    "reports_2024": 169184,
+    "losses_2024_aud": 812300000
+   },
+   "source": "https://www.nasc.gov.au/system/files/targeting-scams-report-2025.pdf",
+   "status": "known",
+   "notes": "Released 30 Mar 2026; +7.8% on 2024. 'Online' contact groups websites, apps, social media (taxonomy change)."
+  },
+  {
+   "year": "2026-Q1",
+   "total_aud": 248300000,
+   "reports": 60657,
+   "scamwatch_losses_aud": 76703589,
+   "scamwatch_reports": 45816,
+   "reportcyber_losses_aud": 187700000,
+   "reportcyber_reports": 15391,
+   "by_type": {
+    "investment_scamwatch": 45500000,
+    "relationship_scamwatch": 7500000
+   },
+   "by_contact_scamwatch": {
+    "online": 38300000
+   },
+   "source": "https://www.accc.gov.au/media-release/thousands-of-scam-websites-taken-down-as-online-scams-continue-to-cost-australians",
+   "status": "known",
+   "notes": "Partial-year; excludes bank (AFCX) data, so NOT comparable to annual combined totals."
+  }
+ ],
+ "aic_survey": [
+  {
+   "edition": "2023",
+   "report": "Cybercrime in Australia 2023 (SR43)",
+   "sample": 13887,
+   "fieldwork": "early 2023",
+   "any_cybercrime_pct": 47,
+   "identity_crime_pct": 20,
+   "online_abuse_pct": 27,
+   "malware_pct": 22,
+   "fraud_scams_pct": 8,
+   "ransomware_pct": null,
+   "data_breach_experienced_pct": 34,
+   "source": "https://www.aic.gov.au/publications/sr/sr43",
+   "status": "known"
+  },
+  {
+   "edition": "2024",
+   "report": "Cybercrime in Australia 2024 (SR53)",
+   "sample": 10335,
+   "fieldwork": "11 Jul-29 Aug 2024",
+   "any_cybercrime_pct": 47.4,
+   "identity_crime_pct": 21.9,
+   "online_abuse_pct": 26.8,
+   "malware_pct": 20.6,
+   "fraud_scams_pct": 9.5,
+   "ransomware_pct": 2.4,
+   "data_breach_experienced_pct": 25.0,
+   "adjusted_2023_vs_2024": {
+    "any": [
+     47.0,
+     45.7
+    ],
+    "identity": [
+     20.4,
+     20.6
+    ],
+    "online_abuse": [
+     27.5,
+     25.9
+    ],
+    "malware": [
+     22.2,
+     19.8
+    ],
+    "fraud_scams": [
+     8.1,
+     6.9
+    ]
+   },
+   "official_report_fraud_scams_pct": 12.5,
+   "source": "https://www.aic.gov.au/sites/default/files/2025-08/sr53_cybercrime_in_australia_2024.pdf",
+   "status": "known",
+   "notes": "Data breach 25.0% in summary, 24.9% elsewhere (33.7% in 2023)."
+  },
+  {
+   "edition": "2025",
+   "report": "Cybercrime in Australia 2025 (SR59)",
+   "sample": 10593,
+   "fieldwork": "27 May-1 Jul 2025",
+   "any_cybercrime_pct": 45.5,
+   "identity_crime_pct": 20.6,
+   "online_abuse_pct": 24.9,
+   "malware_pct": 21.5,
+   "fraud_scams_pct": 11.4,
+   "ransomware_pct": 3.2,
+   "data_breach_experienced_pct": 19.7,
+   "adjusted_2024_vs_2025": {
+    "any": [
+     47.8,
+     45.1
+    ],
+    "identity": [
+     22.1,
+     20.4
+    ],
+    "online_abuse": [
+     27.1,
+     24.6
+    ],
+    "malware": [
+     20.8,
+     21.4
+    ],
+    "fraud_scams": [
+     9.7,
+     11.1
+    ]
+   },
+   "official_report_fraud_scams_pct": 13.7,
+   "source": "https://www.aic.gov.au/sites/default/files/2026-06/sr59_cybercrime_in_australia_2025.pdf",
+   "status": "known",
+   "notes": "Fieldwork ended before the Qantas breach (5.7m customers)."
+  }
+ ],
+ "cost_estimates": [
+  {
+   "series": "IBM Cost of a Data Breach - Australia",
+   "year": 2024,
+   "value_aud": 4260000,
+   "days_to_identify_contain": 266,
+   "source": "https://www.techrepublic.com/article/ibm-data-breach-cost-report-australia/",
+   "status": "secondary",
+   "notes": "+27% since 2020"
+  },
+  {
+   "series": "IBM Cost of a Data Breach - Australia",
+   "year": 2025,
+   "value_aud": null,
+   "source": "https://www.aap.com.au/aapreleases/cision20250730ae39986",
+   "status": "secondary",
+   "notes": "Australian figure not in release; NOT FOUND"
+  },
+  {
+   "series": "IBM Cost of a Data Breach - Australia",
+   "year": 2026,
+   "value_aud": 4220000,
+   "source": "https://itbrief.com.au/story/australia-breach-costs-hit-aud-4-22-million-ibm-says",
+   "status": "secondary",
+   "notes": "+38% since 2019; >200 days lifecycle AUD 5.17m vs <200 days AUD 3.26m; financial services AUD 6.31m"
+  },
+  {
+   "series": "ABS Personal Fraud",
+   "year": "2024-25",
+   "personal_fraud_pct": 15,
+   "card_fraud_pct": 10,
+   "card_fraud_persons": 2300000,
+   "card_fraud_gross_aud": 2200000000,
+   "card_fraud_net_loss_aud": 350000000,
+   "scam_pct": 2.7,
+   "scam_persons": 596600,
+   "identity_theft_pct": 1.0,
+   "identity_theft_persons": 220400,
+   "prior": {
+    "card_fraud_pct": {
+     "2023-24": 9.9,
+     "2022-23": 8.7
+    },
+    "scam_pct": {
+     "2023-24": 3.1,
+     "2022-23": 2.5
+    },
+    "identity_theft_pct": {
+     "2023-24": 1.2,
+     "2022-23": 1.0
+    }
+   },
+   "source": "https://www.abs.gov.au/statistics/people/crime-and-justice/personal-fraud/2024-25",
+   "status": "known",
+   "notes": "Released 12 Mar 2026; next release 17 Mar 2027."
+  },
+  {
+   "series": "ASD self-reported cybercrime losses (FY2020-21 total)",
+   "year": "2020-21",
+   "value_aud": 33000000000,
+   "source": "https://www.cyber.gov.au/sites/default/files/2023-03/ACSC%20Annual%20Cyber%20Threat%20Report%20-%202020-2021.pdf",
+   "status": "known",
+   "notes": "'more than $33 billion' self-reported, unverified; not repeated in later reports."
+  }
+ ]
+}

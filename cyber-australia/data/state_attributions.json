@@ -1,0 +1,339 @@
+[
+  {
+    "actor": "Unnamed 'sophisticated state actor' (press: MSS)",
+    "sponsor_state": "China (press only)",
+    "activity": "Compromise of Parliament House network and major political party networks",
+    "targets_sectors": [
+      "parliament",
+      "political parties"
+    ],
+    "attributed_by": "PM Morrison (state actor, unnamed); Reuters citing unnamed sources for China",
+    "date": "2019-02-18",
+    "confidence": "D",
+    "source": "https://www.smh.com.au/politics/federal/intelligence-agencies-pinned-parliament-hack-on-beijing-report-20190916-p52rou.html"
+  },
+  {
+    "actor": "Ministry of State Security (HAFNIUM)",
+    "sponsor_state": "China",
+    "activity": "Exploitation of Microsoft Exchange vulnerabilities affecting networks worldwide including in Australia",
+    "targets_sectors": [
+      "government",
+      "business",
+      "multiple"
+    ],
+    "attributed_by": "Australian Government (Foreign Minister Payne, Home Affairs Minister Andrews) with partners",
+    "date": "2021-07-19",
+    "confidence": "A",
+    "source": "https://www.foreignminister.gov.au/minister/marise-payne/media-release/australia-joins-international-partners-attribution-malicious-cyber-activity-china"
+  },
+  {
+    "actor": "APT31",
+    "sponsor_state": "China",
+    "activity": "Tracking-pixel reconnaissance emails to six Australian parliamentarians (IPAC members), Jan 2021",
+    "targets_sectors": [
+      "parliament"
+    ],
+    "attributed_by": "US DOJ indictment / UK; Australian ministers expressed 'serious concerns' about China state-backed actors",
+    "date": "2024-03-25",
+    "confidence": "B",
+    "source": "https://www.cyberdaily.au/government/10525-six-australian-senators-mps-confirm-being-targeted-by-apt31-in-ipac-cyber-attack"
+  },
+  {
+    "actor": "Volt Typhoon",
+    "sponsor_state": "China",
+    "activity": "Pre-positioning in US critical infrastructure IT networks to enable disruption of OT; ASD assessed Australian CI could be vulnerable",
+    "targets_sectors": [
+      "critical infrastructure",
+      "energy",
+      "water",
+      "transport",
+      "communications"
+    ],
+    "attributed_by": "US-led joint advisory co-sealed by ASD",
+    "date": "2024-02-07",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-to-us-critical-infrastructure"
+  },
+  {
+    "actor": "APT40 (MSS Hainan State Security Department)",
+    "sponsor_state": "China",
+    "activity": "Repeated targeting and compromise of Australian networks (two Australian case studies)",
+    "targets_sectors": [
+      "government",
+      "private sector"
+    ],
+    "attributed_by": "ASD's ACSC (lead author) with 8 partner nations",
+    "date": "2024-07-08",
+    "confidence": "A",
+    "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-190a"
+  },
+  {
+    "actor": "Unnamed Chinese government-backed group",
+    "sponsor_state": "China (press)",
+    "activity": "Compromise of Pacific Islands Forum Secretariat network in Suva; Australian responders reportedly deployed",
+    "targets_sectors": [
+      "regional organisation",
+      "Pacific"
+    ],
+    "attributed_by": "ABC citing unnamed sources; not confirmed by Australian Government",
+    "date": "2024-09-12",
+    "confidence": "D",
+    "source": "https://islandtimes.org/australia-sends-expert-teams-to-fiji-as-chinese-state-backed-hackers-attack-pacific-islands-forum/"
+  },
+  {
+    "actor": "PRC-linked botnet operators (Integrity Technology Group / Flax Typhoon)",
+    "sponsor_state": "China",
+    "activity": "Compromise of routers and IoT devices for botnet operations",
+    "targets_sectors": [
+      "consumer devices",
+      "multiple"
+    ],
+    "attributed_by": "Joint advisory co-sealed by ASD",
+    "date": "2024-09-19",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025"
+  },
+  {
+    "actor": "PRC-affiliated actors (Salt Typhoon)",
+    "sponsor_state": "China",
+    "activity": "Exploitation of major global telecommunications providers; hardening guidance",
+    "targets_sectors": [
+      "telecommunications"
+    ],
+    "attributed_by": "Joint guidance co-authored by ASD",
+    "date": "2024-12-04",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025"
+  },
+  {
+    "actor": "Salt Typhoon / OPERATOR PANDA / RedMike / UNC5807 / GhostEmperor",
+    "sponsor_state": "China",
+    "activity": "Global espionage against telecoms, government, transport, lodging and military networks; Australia named among targeted countries",
+    "targets_sectors": [
+      "telecommunications",
+      "government",
+      "transport",
+      "lodging",
+      "military"
+    ],
+    "attributed_by": "13-country joint advisory including ASD",
+    "date": "2025-08-27",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/countering-chinese-state-sponsored-actors-compromise-of-networks-worldwide-to-feed-global-espionage-system"
+  },
+  {
+    "actor": "Salt Typhoon; Volt Typhoon; 'Chinese hackers'",
+    "sponsor_state": "China",
+    "activity": "Probing of Australian telecommunications networks and critical infrastructure",
+    "targets_sectors": [
+      "telecommunications",
+      "water",
+      "transport",
+      "energy"
+    ],
+    "attributed_by": "ASIO Director-General Mike Burgess (public speech)",
+    "date": "2025-11-12",
+    "confidence": "A",
+    "source": "https://www.reuters.com/world/china/australia-spy-chief-says-chinese-hackers-probing-telecommunications-critical-2025-11-12/"
+  },
+  {
+    "actor": "China-nexus actors (multiple) using covert networks",
+    "sponsor_state": "China",
+    "activity": "Use of large covert networks of compromised SOHO routers and IoT devices across all intrusion phases",
+    "targets_sectors": [
+      "multiple",
+      "critical infrastructure"
+    ],
+    "attributed_by": "NCSC-UK-led joint advisory co-sealed by ASD",
+    "date": "2026-04-23",
+    "confidence": "B",
+    "source": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4467839/nsa-and-others-release-joint-guidance-addressing-multiple-china-nexus-threat-ac/"
+  },
+  {
+    "actor": "Unnamed state-sponsored group / foreign intelligence service",
+    "sponsor_state": "Not publicly named (analyst inference: likely China, confidence E for sponsor)",
+    "activity": "Compromise of an Australian critical infrastructure provider assessed as sabotage preparation; operator credentials stolen",
+    "targets_sectors": [
+      "critical infrastructure"
+    ],
+    "attributed_by": "ASIO (attributed privately; sponsor not publicly named)",
+    "date": "2026-06-24",
+    "confidence": "A",
+    "source": "https://www.asio.gov.au/resources/speeches-and-statements/director-generals-annual-threat-assessment-2026"
+  },
+  {
+    "actor": "Unnamed nation-state cyber units",
+    "sponsor_state": "Not publicly named",
+    "activity": "Routine attempts to explore and exploit Australian CI networks; unit targeting US networks evicted incl. Australian nodes",
+    "targets_sectors": [
+      "critical infrastructure"
+    ],
+    "attributed_by": "ASIO Director-General",
+    "date": "2025-02-19",
+    "confidence": "A",
+    "source": "https://www.asio.gov.au/resources/speeches-and-statements/director-generals-annual-threat-assessment-2025"
+  },
+  {
+    "actor": "Unnamed nation state",
+    "sponsor_state": "Not publicly named",
+    "activity": "Multiple attempts to scan Australian critical infrastructure seeking persistent access",
+    "targets_sectors": [
+      "critical infrastructure"
+    ],
+    "attributed_by": "ASIO Director-General",
+    "date": "2024-02-28",
+    "confidence": "A",
+    "source": "https://www.intelligence.gov.au/asio-annual-threat-assessment-2024"
+  },
+  {
+    "actor": "Integrity Technology Group-enabled actors",
+    "sponsor_state": "China",
+    "activity": "Automated scanning, botnets and hands-on exploitation to steal data (ASD co-sealing not verified)",
+    "targets_sectors": [
+      "government",
+      "healthcare",
+      "manufacturing",
+      "IT"
+    ],
+    "attributed_by": "US-led advisory (FBI, NSA, others); Australian participation unverified",
+    "date": "2026-10-08",
+    "confidence": "B",
+    "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a"
+  },
+  {
+    "actor": "SVR / APT29",
+    "sponsor_state": "Russia",
+    "activity": "Adapted tactics for initial cloud access",
+    "targets_sectors": [
+      "government",
+      "technology",
+      "multiple"
+    ],
+    "attributed_by": "NCSC-UK-led joint advisory co-sealed by ASD",
+    "date": "2024-02-26",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/svr-cyber-actors-adapt-tactics-initial-cloud-access"
+  },
+  {
+    "actor": "GRU Unit 29155",
+    "sponsor_state": "Russia",
+    "activity": "Disruptive and espionage operations against global critical infrastructure",
+    "targets_sectors": [
+      "critical infrastructure",
+      "government"
+    ],
+    "attributed_by": "US-led joint advisory published by ASD",
+    "date": "2024-09-05",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/russian-military-cyber-actors-target-us-and-global-critical-infrastructure"
+  },
+  {
+    "actor": "GRU Unit 26165 (APT28)",
+    "sponsor_state": "Russia",
+    "activity": "Targeting of Western logistics entities and technology companies supporting Ukraine aid",
+    "targets_sectors": [
+      "logistics",
+      "transport",
+      "technology",
+      "defence industry"
+    ],
+    "attributed_by": "Joint advisory co-sealed by ASD",
+    "date": "2025-05-21",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/russian-gru-targeting-western-logistics-entities-and-technology-companies"
+  },
+  {
+    "actor": "Aleksandr Ermakov (REvil-linked)",
+    "sponsor_state": "Russia-based criminal (no state direction asserted)",
+    "activity": "Medibank Private data breach (2022)",
+    "targets_sectors": [
+      "health insurance"
+    ],
+    "attributed_by": "Australian Government (ASD and AFP) via cyber sanction",
+    "date": "2024-01-23",
+    "confidence": "A",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-response-medibank-private-cyber-attack"
+  },
+  {
+    "actor": "LockBit (Dmitry Khoroshev)",
+    "sponsor_state": "Russia-based criminal",
+    "activity": "LockBit ransomware against Australian victims (119 reported)",
+    "targets_sectors": [
+      "multiple"
+    ],
+    "attributed_by": "Australian Government with UK and US",
+    "date": "2024-05-08",
+    "confidence": "A",
+    "source": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanction-imposed-russian-citizen-ransomware-activity"
+  },
+  {
+    "actor": "Iranian state-sponsored actors",
+    "sponsor_state": "Iran",
+    "activity": "Brute force and MFA push-bombing to compromise critical infrastructure accounts",
+    "targets_sectors": [
+      "healthcare",
+      "government",
+      "IT",
+      "engineering",
+      "energy"
+    ],
+    "attributed_by": "Joint advisory (FBI, CISA, NSA, CSE, AFP, ASD)",
+    "date": "2024-10-16",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/iranian-cyber-actors-brute-force-and-credential-access-activity-compromises-critical-infrastructure"
+  },
+  {
+    "actor": "IRGC-affiliated CyberAv3ngers",
+    "sponsor_state": "Iran",
+    "activity": "Exploitation of internet-exposed PLCs in critical infrastructure (Australian co-sealing not found)",
+    "targets_sectors": [
+      "water",
+      "energy",
+      "OT"
+    ],
+    "attributed_by": "US agencies (allied only; Australia not a co-author found)",
+    "date": "2023-12-01",
+    "confidence": "E",
+    "source": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+  },
+  {
+    "actor": "WaterPlum / Contagious Interview",
+    "sponsor_state": "DPRK",
+    "activity": "Fake-recruiter malware campaign against IT professionals; crypto wallet theft",
+    "targets_sectors": [
+      "IT",
+      "cryptocurrency"
+    ],
+    "attributed_by": "Joint advisory (Japan NPA/NCO, FBI, DC3, ASD, BND, BfV)",
+    "date": "2026-09-22",
+    "confidence": "B",
+    "source": "https://www.cyber.gov.au/advisory/north-korean-waterplum-commonly-referred-to-as-contagious-interview-cyber-actor-group-targeting-it-professionals"
+  },
+  {
+    "actor": "DPRK IT workers",
+    "sponsor_state": "DPRK",
+    "activity": "Fraudulent remote IT employment raising revenue and posing cyber risk to Australian businesses",
+    "targets_sectors": [
+      "IT",
+      "business"
+    ],
+    "attributed_by": "DFAT advisory notes",
+    "date": "2024-01-01",
+    "confidence": "A",
+    "source": "https://www.dfat.gov.au/international-relations/security/sanctions/guidance/advisory-democratic-peoples-republic-korea-dprk-information-technology-it-workers"
+  },
+  {
+    "actor": "Multiple unnamed foreign intelligence services",
+    "sponsor_state": "Multiple (incl. 'friendly' nations)",
+    "activity": "Intelligence targeting of AUKUS and defence capabilities including via online recruitment and more sophisticated techniques",
+    "targets_sectors": [
+      "defence",
+      "AUKUS",
+      "defence industry"
+    ],
+    "attributed_by": "ASIO Director-General",
+    "date": "2026-06-24",
+    "confidence": "A",
+    "source": "https://www.asio.gov.au/resources/speeches-and-statements/director-generals-annual-threat-assessment-2026"
+  }
+]

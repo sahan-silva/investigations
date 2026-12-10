@@ -1,0 +1,74 @@
+[
+  {
+    "year": "2020-2022",
+    "au_victims_count": 135,
+    "source": "https://www.researchgate.net/profile/Chad-Whelan/publication/395266699_Analysing_the_evolution_and_activities_of_ransomware_criminal_groups/links/68eeccabffdca73694b7f3d5/Analysing-the-evolution-and-activities-of-ransomware-criminal-groups.pdf",
+    "caveat": "Three-year combined figure from an academic analysis; excerpt only, methodology not reviewed"
+  },
+  {
+    "year": "2022",
+    "au_victims_count": null,
+    "source": null,
+    "caveat": "No reliable single-year Australian leak-site count retrieved in this session"
+  },
+  {
+    "year": "2023",
+    "au_victims_count": null,
+    "source": null,
+    "caveat": "No reliable single-year Australian leak-site count retrieved in this session"
+  },
+  {
+    "year": "2024",
+    "au_victims_count": 103,
+    "source": "https://www.breachsense.com/ransomware-reports/annual-report-2025/",
+    "caveat": "Breachsense leak-site tracking; attacker-controlled claims; undercounts victims who pay"
+  },
+  {
+    "year": "2025",
+    "au_victims_count": 120,
+    "source": "https://www.breachsense.com/ransomware-reports/annual-report-2025/",
+    "caveat": "Breachsense; Australia ranked 10th; differs from other trackers by collection/dedup"
+  },
+  {
+    "year": "2025",
+    "au_victims_count": 140,
+    "source": "https://www.stingrai.io/blog/ransomware-leak-site-statistics-2026",
+    "caveat": "Ransomware.live full-year 2025 via Stingrai; 1.7% of 8,227 global; ranked 10th; claims not confirmed breaches"
+  },
+  {
+    "year": "2025 (1 Jan-18 Nov)",
+    "au_victims_count": 111,
+    "source": "https://brandefense.io/odin-research/country-reports/australia-2026/",
+    "caveat": "Brandefense Ransompedia; partial year; rejected/duplicate listings excluded"
+  },
+  {
+    "year": "2026 (1 Jan-18 Nov)",
+    "au_victims_count": 169,
+    "source": "https://brandefense.io/odin-research/country-reports/australia-2026/",
+    "caveat": "Brandefense Ransompedia; 42 brands; several public-body listings disputed by victims"
+  },
+  {
+    "year": "2026 (to 9 Dec)",
+    "au_victims_count": 172,
+    "source": "https://www.stingrai.io/blog/ransomware-leak-site-statistics-2026",
+    "caveat": "Ransomware.live via Stingrai; 1.6% of 10,561 global; ranked 10th; +22.9% vs 2025; excludes December 2027 Dataleaks surge after 9 Dec in part"
+  },
+  {
+    "year": "FY2024-25",
+    "au_victims_count": 138,
+    "source": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2024-2025",
+    "caveat": "NOT a leak-site count: ransomware incidents ASD's ACSC responded to; 39% initiated by ASD notification"
+  },
+  {
+    "year": "FY2025-26",
+    "au_victims_count": 139,
+    "source": "https://www.cyber.gov.au/sites/default/files/2026-10/Annual%20Cyber%20Threat%20Report%202025-26.pdf",
+    "caveat": "NOT a leak-site count: ransomware incidents ASD's ACSC responded to; extensive incidents rose 16 to 24"
+  },
+  {
+    "year": "2025-05-30 to 2026-01",
+    "au_victims_count": 94,
+    "source": "https://www.itnews.com.au/news/australias-big-end-of-town-is-paying-ransomware-groups-623791",
+    "caveat": "NOT victims: mandatory ransomware PAYMENT reports (75 businesses >A$3M turnover + 19 critical-infrastructure entities); floor, excludes small businesses"
+  }
+]
