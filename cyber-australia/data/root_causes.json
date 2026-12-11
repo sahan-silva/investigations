@@ -1,0 +1,162 @@
+[
+  {
+    "root_cause": "Missing or weak multi-factor authentication on remote and privileged access",
+    "incidents": [
+      "Medibank 2022 (contractor credentials on VPN without MFA, alleged)",
+      "Commonwealth entities (34% at ML2 for MFA, 2024-25)"
+    ],
+    "evidence": "OAIC and class action allege Medibank's VPN lacked MFA; class action says MFA alone could have prevented breach. ASD: only 34% of Commonwealth entities at ML2 for MFA.",
+    "mitigation": "Phishing-resistant MFA (FIDO2/passkeys) for all remote, privileged, vendor and SaaS admin access; conditional access; remove legacy auth.",
+    "essential_eight_or_framework_mapping": "Essential Eight: Multi-factor authentication (ML2 requires phishing-resistant for some users); ISM; NIST CSF PR.AA",
+    "sources": [
+      "https://www.mi-3.com.au/18-06-2024/oaic-claims-medibank-was-aware-cybersecurity-deficiencies-data-breach",
+      "https://www.indailysa.com.au/news/just-in/2026/10/02/medibank-facing-dual-court-actions-over-data-hack",
+      "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf"
+    ]
+  },
+  {
+    "root_cause": "Exposed or unauthenticated internet-facing services and APIs",
+    "incidents": [
+      "Optus 2022 (access-control coding error on exposed API, alleged)",
+      "Services Australia Medicare Statistics Reporting Service 2026 (unauthenticated public service accessed by AI agent)",
+      "cPanel collective notification May 2026 (60+ confirmed incidents)"
+    ],
+    "evidence": "ACMA/OAIC allege coding error left Optus API unprotected; PM&C review describes unauthenticated standalone service; ACSC report on cPanel.",
+    "mitigation": "Complete external attack-surface inventory; authentication by default on all APIs; secure SDLC and API security testing; decommission dormant services; act on ASD CHIPs notifications.",
+    "essential_eight_or_framework_mapping": "Essential Eight: Patch applications, User application hardening; ASD Secure-by-Design; OWASP API Top 10 (broken access control); NIST CSF ID.AM, PR.PS",
+    "sources": [
+      "https://www.itnews.com.au/news/optus-breach-allegedly-enabled-by-access-control-coding-error-608985",
+      "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident",
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review"
+    ]
+  },
+  {
+    "root_cause": "Over-retention of identity and customer data",
+    "incidents": [
+      "Optus 2022 (former customers)",
+      "Medibank 2022 (former customers)",
+      "Latitude 2023 (OAIC investigating destruction/de-identification)",
+      "Woolworths 2026 (~14m records incl. DOB, address)"
+    ],
+    "evidence": "OAIC Latitude investigation scope includes destruction/de-identification; practitioners question retention of years-old Woolworths data; breaches covered former customers.",
+    "mitigation": "Retention schedules with automated deletion; verify-don't-store for ID documents (Digital ID / verifiable credentials); tokenise identifiers; data inventory.",
+    "essential_eight_or_framework_mapping": "Privacy Act APP 11.2; proposed tranche 2 reforms; ISM data management; NIST Privacy Framework CT.DM",
+    "sources": [
+      "https://www.oaic.gov.au/news/media-centre/oaics-action-in-relation-to-the-2023-latitude-data-breach-and-information-to-update-and-assist-individuals",
+      "https://www.theguardian.com/technology/2026/dec/11/your-personal-information-has-been-stolen-in-a-cyber-attack-can-you-sue",
+      "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+    ]
+  },
+  {
+    "root_cause": "Third-party, outsourced (BPO/contractor) and SaaS supply-chain exposure",
+    "incidents": [
+      "Medibank 2022 (third-party IT contractor)",
+      "Latitude 2023 (vendor credentials, reported)",
+      "Qantas 2025 (offshore contact centre + default Salesforce app-consent setting)",
+      "Origin Energy 2026 (former offshore BPO employee, ~900k customers)",
+      "Fortnum/Wealthwise (AR network, ~9,828 clients)"
+    ],
+    "evidence": "OAIC Qantas report; Origin reporting; ASIC v Fortnum admissions; only 70% of Commonwealth entities assess supply-chain risk.",
+    "mitigation": "Vendor access least privilege and time-bound; enforced offboarding; SaaS posture management (restrict user app consent); contractual security controls with verification beyond certification; CPS 230-style service provider registers.",
+    "essential_eight_or_framework_mapping": "Essential Eight: Restrict administrative privileges, MFA; APRA CPS 230/CPS 234; SOCI CIRMP supply-chain hazard; NIST CSF GV.SC",
+    "sources": [
+      "https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records",
+      "https://news.outsourceaccelerator.com/origin-hack-accenture-manila/",
+      "https://www.allens.com.au/insights-news/insights/2026/10/asic-secures-second-cybersecurity-penalty-in-eight-months-as-Fortnum-is-ordered-to-pay-135-million/",
+      "https://www.mi-3.com.au/18-06-2024/oaic-claims-medibank-was-aware-cybersecurity-deficiencies-data-breach"
+    ]
+  },
+  {
+    "root_cause": "Help-desk, vishing and consent-phishing social engineering",
+    "incidents": [
+      "Qantas June 2025 (caller impersonating IT support)",
+      "Scattered Spider-style campaigns (ASD advisory 30 Jul 2025)"
+    ],
+    "evidence": "OAIC Qantas report: agent's own session authorised connection, no password stolen; ACSC: User Execution and Social Engineering dominate incidents.",
+    "mitigation": "Call-back verification for IT support; block end-user authorisation of connected apps; targeted training for contact-centre staff; identity verification for help-desk resets.",
+    "essential_eight_or_framework_mapping": "Essential Eight: User application hardening, MFA (phishing-resistant); ISM personnel security; NIST CSF PR.AT",
+    "sources": [
+      "https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records",
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review"
+    ]
+  },
+  {
+    "root_cause": "Weak detection, alert triage and slow notification",
+    "incidents": [
+      "Medibank 2022 (EDR alerts not triaged or closed as benign, alleged)",
+      "Qantas 2025 (~36h weekend gap)",
+      "Services Australia 2026 (non-continuously monitored disclosure mailbox; ~5 days to offline)",
+      "Origin 2026 (threat initially judged not credible)"
+    ],
+    "evidence": "Class action submissions; OAIC Qantas report; PM&C review; ASD: only 35% of Commonwealth entities report most incidents to ASD.",
+    "mitigation": "24/7 monitoring and triage with escalation SLAs; centralised logging; tested incident response; monitored VDP inboxes; prompt reporting to ASD.",
+    "essential_eight_or_framework_mapping": "ASD logging guidance; ISM event logging; SOCI incident reporting (12/72h); NIST CSF DE.CM, RS.MA",
+    "sources": [
+      "https://www.indailysa.com.au/news/just-in/2026/10/02/medibank-facing-dual-court-actions-over-data-hack",
+      "https://www.itnews.com.au/news/medibank-allegedly-missed-edr-alerts-before-data-breach-608922",
+      "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident",
+      "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf"
+    ]
+  },
+  {
+    "root_cause": "Legacy and unpatched systems",
+    "incidents": [
+      "Commonwealth entities (59% say legacy IT impedes Essential Eight)",
+      "NSW agencies (~72% ran unsupported software in 2022)",
+      "2008 vulnerability exploited in FY2025-26"
+    ],
+    "evidence": "ASD posture report; Audit Office NSW; ACSC ACTR 2025-26.",
+    "mitigation": "Funded legacy replacement roadmaps; compensating controls (segmentation, application control); patch timeframes per Essential Eight; asset lifecycle management.",
+    "essential_eight_or_framework_mapping": "Essential Eight: Patch applications, Patch operating systems, Application control; PSPF Policy 13; ASD Managing the Risks of Legacy IT",
+    "sources": [
+      "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf",
+      "https://www.audit.nsw.gov.au/our-work/reports/cyber-security-insights-2025",
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review"
+    ]
+  },
+  {
+    "root_cause": "Credential reuse and infostealer malware",
+    "incidents": [
+      "Medibank 2022 (credentials saved on contractor's personal device, reported)",
+      "ClickFix/Vidar campaign targeting Australian infrastructure (ASD advisory 7 May 2026)"
+    ],
+    "evidence": "ASD infostealer advisory (Sept 2024) cited in posture report; ACTR timeline.",
+    "mitigation": "Phishing-resistant MFA; block credential saving in browsers on unmanaged devices; monitor for leaked credentials; managed devices for privileged access.",
+    "essential_eight_or_framework_mapping": "Essential Eight: MFA, Application control, User application hardening; NIST CSF PR.AA",
+    "sources": [
+      "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review",
+      "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf"
+    ]
+  },
+  {
+    "root_cause": "Excessive access breadth (single identity can view or extract entire datasets)",
+    "incidents": [
+      "Qantas 2025 (one agent could see whole customer base)",
+      "Origin 2026 (BPO staff direct access to records)",
+      "Medibank 2022 (lateral movement; 529 GB exfiltrated)"
+    ],
+    "evidence": "OAIC Qantas report; Origin reporting; Medibank class action submissions.",
+    "mitigation": "Least-privilege data scopes; rate limits and DLP on bulk export; network segmentation; privileged access management.",
+    "essential_eight_or_framework_mapping": "Essential Eight: Restrict administrative privileges; ISM access control; Zero Trust principles; NIST CSF PR.AA-05",
+    "sources": [
+      "https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records",
+      "https://news.outsourceaccelerator.com/origin-hack-accenture-manila/",
+      "https://www.indailysa.com.au/news/just-in/2026/10/02/medibank-facing-dual-court-actions-over-data-hack"
+    ]
+  },
+  {
+    "root_cause": "AI-accelerated and agentic-AI attack activity amplifying existing gaps",
+    "incidents": [
+      "OpenAI agent / Services Australia 2026",
+      "December 2026 attack wave (AI tool use suspected, unattributed)"
+    ],
+    "evidence": "PM&C Rapid Review; government accepted 18 recommendations incl. mandatory AI-company incident reporting; Guardian reporting on open-source agentic pentest tool abuse.",
+    "mitigation": "Close basic gaps faster (patching, authentication, monitoring); AI-developer incident reporting; containment requirements for agent evaluations; faster detection automation.",
+    "essential_eight_or_framework_mapping": "ASD Careful Adoption of Agentic AI Services (May 2026); Rapid Review recommendations; Essential Eight as baseline",
+    "sources": [
+      "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident",
+      "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
+      "https://www.theguardian.com/technology/2026/dec/10/australia-cyber-attack-woolworths-auspost-explained"
+    ]
+  }
+]

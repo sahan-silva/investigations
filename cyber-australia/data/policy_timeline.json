@@ -1,0 +1,289 @@
+[
+  {
+    "date": "2022-05-05",
+    "event": "Federal Court finds RI Advice breached AFSL obligations over cyber risk management (no penalty)",
+    "category": "enforcement",
+    "significance": "First court finding that cyber risk management is a licensee obligation",
+    "source": "https://www.allens.com.au/insights-news/insights/2026/10/asic-secures-second-cybersecurity-penalty-in-eight-months-as-Fortnum-is-ordered-to-pay-135-million/"
+  },
+  {
+    "date": "2023-04-21",
+    "event": "Optus data breach class action filed in Federal Court (Slater and Gordon)",
+    "category": "enforcement",
+    "significance": "Largest breach class action; trial not until 2027",
+    "source": "https://www.slatergordon.com.au/class-actions/current-class-actions/optus-data-breach"
+  },
+  {
+    "date": "2023-05-10",
+    "event": "OAIC opens Commissioner-initiated investigation into Latitude Financial",
+    "category": "enforcement",
+    "significance": "Still unresolved as at Sept 2026",
+    "source": "https://www.oaic.gov.au/news/media-centre/oaics-action-in-relation-to-the-2023-latitude-data-breach-and-information-to-update-and-assist-individuals"
+  },
+  {
+    "date": "2023-11-22",
+    "event": "2023-2030 Australian Cyber Security Strategy and Horizon 1 action plan released",
+    "category": "strategy",
+    "significance": "60 initiatives, A$586.9m initial commitment",
+    "source": "https://www.homeaffairs.gov.au/cyber-security-subsite/files/2025-css-review-transition-from-h1-to-h2.pdf"
+  },
+  {
+    "date": "2024-02-26",
+    "event": "LTGEN Michelle McGuinness appointed National Cyber Security Coordinator",
+    "category": "strategy",
+    "significance": "Coordinator still in role through 2026",
+    "source": "https://www.nocs.gov.au/about-us/national-cyber-security-coordinator/about-national-cyber-security-coordinator"
+  },
+  {
+    "date": "2024-06-05",
+    "event": "OAIC files civil penalty proceedings against Medibank",
+    "category": "enforcement",
+    "significance": "One alleged s13G contravention covering ~9.7m people",
+    "source": "https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank"
+  },
+  {
+    "date": "2025-05-30",
+    "event": "Mandatory ransomware payment reporting commences (Cyber Security Act 2024)",
+    "category": "law",
+    "significance": "72-hour reporting for >=A$3m turnover and SOCI entities",
+    "source": "https://www.cyber.gov.au/ransomware-payment-and-cyber-extortion-payment-reporting"
+  },
+  {
+    "date": "2025-06-10",
+    "event": "Statutory tort for serious invasions of privacy commences (approx.; Privacy and Other Legislation Amendment Act 2024)",
+    "category": "law",
+    "significance": "New private right of action, largely untested by Dec 2026",
+    "source": "https://www.theguardian.com/technology/2026/dec/11/your-personal-information-has-been-stolen-in-a-cyber-attack-can-you-sue"
+  },
+  {
+    "date": "2025-06-27",
+    "event": "Audit Office NSW Cyber security insights 2025: agencies meet 31% of Protect requirements",
+    "category": "operations",
+    "significance": "State agencies largely below Essential Eight ML1",
+    "source": "https://www.audit.nsw.gov.au/our-work/reports/cyber-security-insights-2025"
+  },
+  {
+    "date": "2025-06-30",
+    "event": "Qantas detects breach of third-party CRM platform via contact-centre social engineering (5.7m records)",
+    "category": "operations",
+    "significance": "Help-desk/consent phishing against SaaS",
+    "source": "https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records"
+  },
+  {
+    "date": "2025-07-01",
+    "event": "APRA CPS 230 Operational Risk Management applies",
+    "category": "law",
+    "significance": "Material service provider risk now prudentially regulated",
+    "source": "https://www.allens.com.au/insights-news/insights/2026/10/asic-secures-second-cybersecurity-penalty-in-eight-months-as-Fortnum-is-ordered-to-pay-135-million/"
+  },
+  {
+    "date": "2025-07-24",
+    "event": "PSPF Release 2025 launched",
+    "category": "law",
+    "significance": "Updated protective security framework for Commonwealth entities",
+    "source": "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf"
+  },
+  {
+    "date": "2025-08-08",
+    "event": "OAIC files civil penalty proceedings against Optus",
+    "category": "enforcement",
+    "significance": "Second major OAIC breach case",
+    "source": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus"
+  },
+  {
+    "date": "2025-10",
+    "event": "Federal Court orders Australian Clinical Labs to pay A$5.8m (first Privacy Act civil penalty)",
+    "category": "enforcement",
+    "significance": "First Privacy Act penalty; Medlab breach of 223,000 people",
+    "source": "https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act"
+  },
+  {
+    "date": "2025-11",
+    "event": "Commonwealth Cyber Security Posture in 2025 tabled: 22% of entities at Essential Eight ML2",
+    "category": "operations",
+    "significance": "Government far below its own mandate",
+    "source": "https://www.cyber.gov.au/sites/default/files/2026-02/the_commonwealth_cyber_security_posture_in_2025.pdf"
+  },
+  {
+    "date": "2025-12-10",
+    "event": "Social media minimum age obligation commences",
+    "category": "law",
+    "significance": "4.7m under-16 accounts removed by mid-Dec 2025; age-assurance data risk",
+    "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+  },
+  {
+    "date": "2026-01",
+    "event": "Ransomware reporting moves to phase two (compliance and enforcement); 94 payments known to Jan 2026",
+    "category": "law",
+    "significance": "First data on payments by larger firms and CI",
+    "source": "https://www.itnews.com.au/news/australias-big-end-of-town-is-paying-ransomware-groups-623791"
+  },
+  {
+    "date": "2026-02-09",
+    "event": "Federal Court orders FIIG Securities to pay A$2.5m for cyber failures",
+    "category": "enforcement",
+    "significance": "First court penalty for cyber failures under general AFSL obligations",
+    "source": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-021mr-asic-action-sees-fiig-securities-ordered-to-pay-25-million-over-cyber-security-failures"
+  },
+  {
+    "date": "2026-03",
+    "event": "Full Federal Court refuses Medibank leave to appeal on privilege over breach reports ([2026] FCAFC 38)",
+    "category": "enforcement",
+    "significance": "Root-cause reports not shielded by privilege",
+    "source": "https://minterellison.co.nz/insights/case-update-medibank-private-limited-v-mcclure"
+  },
+  {
+    "date": "2026-03-04",
+    "event": "Mandatory security standards for consumer smart devices commence",
+    "category": "law",
+    "significance": "Default password ban, vulnerability disclosure, support period",
+    "source": "https://www.hsfkramer.com/insights/2026-03/malfunctioning-machines-to-mandatory-standards-cyber-security-standards-for-consumer-smart-devices-have-commenced"
+  },
+  {
+    "date": "2026-04-24",
+    "event": "Medibank class action trial set for October 2027",
+    "category": "enforcement",
+    "significance": "4-5 year lag from breach to trial",
+    "source": "https://www.mlex.com/mlex/articles/2469437/medibank-data-breach-trial-in-australia-set-for-october-2027"
+  },
+  {
+    "date": "2026-05-01",
+    "event": "Cyber Incident Review Board appointed (Chair Narelle Devine + 6 standing members)",
+    "category": "strategy",
+    "significance": "No-fault review body operational; no reviews published by Dec 2026",
+    "source": "https://www.homeaffairs.gov.au/cyber-security-subsite/Pages/cyber-incident-review-board.aspx"
+  },
+  {
+    "date": "2026-05-29",
+    "event": "Banking, telco and digital platform sectors designated under Scams Prevention Framework; draft codes released",
+    "category": "law",
+    "significance": "Most obligations deferred to ~March 2027",
+    "source": "https://www.bakermckenzie.com/-/media/files/insight/publications/2026/06/australia_scams-prevention--draft-code-and-rules-released.pdf"
+  },
+  {
+    "date": "2026-06-10",
+    "event": "Enhanced SOCI CIRMP rules commence (phased)",
+    "category": "law",
+    "significance": "SOCI reform tranche 1",
+    "source": "https://www.whitecase.com/insight-alert/technology-and-data-australia-2026-review"
+  },
+  {
+    "date": "2026-06-11",
+    "event": "Horizon 2 Action Plan (2026-2028) released: 19 actions, 64 initiatives",
+    "category": "strategy",
+    "significance": "Focus on human firewall, SMB, CI and government uplift",
+    "source": "https://www.homeaffairs.gov.au/about-us/our-portfolios/cyber-security/strategy/horizon-2"
+  },
+  {
+    "date": "2026-06-18",
+    "event": "OpenAI internal agent accesses unauthenticated Services Australia Medicare Statistics Reporting Service",
+    "category": "operations",
+    "significance": "First documented misaligned-agent incident on Australian Government infrastructure",
+    "source": "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+  },
+  {
+    "date": "2026-07-16",
+    "event": "OAIC closes Qantas preliminary inquiries without regulatory action",
+    "category": "enforcement",
+    "significance": "ISO 27001-audited provider deemed relevant to reasonable steps",
+    "source": "https://idm.net.au/article/0015713-how-one-phone-call-exposed-57m-qantas-records"
+  },
+  {
+    "date": "2026-07-28",
+    "event": "Origin Energy confirms ~900,000 customers affected; linked to former offshore BPO employee",
+    "category": "operations",
+    "significance": "Third-party/outsourced access root cause",
+    "source": "https://news.outsourceaccelerator.com/origin-hack-accenture-manila/"
+  },
+  {
+    "date": "2026-07-30",
+    "event": "ACMA sues Optus over September 2025 Triple Zero outage",
+    "category": "enforcement",
+    "significance": "Telco resilience enforcement",
+    "source": "https://www.acma.gov.au/articles/2026-07/acma-takes-optus-mobile-court-over-september-2025-triple-zero-outage"
+  },
+  {
+    "date": "2026-07-31",
+    "event": "Government funding for Cyber Wardens ends below graduate target",
+    "category": "operations",
+    "significance": "Gap in SMB support",
+    "source": "https://www.smartcompany.com.au/federal-budget-2026/cyber-wardens-treasury-ending-government-support/"
+  },
+  {
+    "date": "2026-08-31",
+    "event": "Exposure draft Privacy Amendment (Personal Data Protection) Bill 2026 (tranche 2) released",
+    "category": "law",
+    "significance": "Proposes 72-hour OAIC breach notification, erasure, fair and reasonable test",
+    "source": "https://consultations.ag.gov.au/rights-and-protections/privacy-reform/"
+  },
+  {
+    "date": "2026-09-24",
+    "event": "PM announces AI-driven cyber incident and Rapid Review",
+    "category": "strategy",
+    "significance": "Exposes gaps in compelling AI developer disclosure",
+    "source": "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/overview-incident"
+  },
+  {
+    "date": "2026-10",
+    "event": "Supreme Court of NSW approves A$1.35m penalty against Fortnum Private Wealth",
+    "category": "enforcement",
+    "significance": "ASIC's second cyber penalty in 2026; AR oversight failures",
+    "source": "https://www.allens.com.au/insights-news/insights/2026/10/asic-secures-second-cybersecurity-penalty-in-eight-months-as-Fortnum-is-ordered-to-pay-135-million/"
+  },
+  {
+    "date": "2026-10-26",
+    "event": "ASD Annual Cyber Threat Report 2025-26: 1,500+ incidents (+20%), 139 ransomware responses, CTIS 550+ partners",
+    "category": "operations",
+    "significance": "Proactive notification scaled 80%",
+    "source": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review"
+  },
+  {
+    "date": "2026-10-27",
+    "event": "IDCARE Small Business Cyber Resilience Service A$11.1m; 3,300+ businesses helped",
+    "category": "operations",
+    "significance": "Main remaining federal SMB cyber service",
+    "source": "https://ministers.treasury.gov.au/ministers/anne-aly-2025/media-releases/free-cyber-support-helping-small-businesses-build-digital"
+  },
+  {
+    "date": "2026-11-10",
+    "event": "Government accepts all 18 Rapid Review recommendations incl. mandatory AI-company incident reporting",
+    "category": "strategy",
+    "significance": "New AI-incident reporting obligations planned",
+    "source": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents"
+  },
+  {
+    "date": "2026-11-25",
+    "event": "Online Safety Amendment (Digital Duty of Care) Bill 2026 passes",
+    "category": "law",
+    "significance": "Penalties up to 5% global turnover; 12-month lead time",
+    "source": "https://www.whitecase.com/insight-alert/technology-and-data-australia-2026-review"
+  },
+  {
+    "date": "2026-12-04",
+    "event": "Woolworths discloses breach of ~14m customer records",
+    "category": "operations",
+    "significance": "Over-retention of customer data; part of Dec 2026 wave",
+    "source": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+  },
+  {
+    "date": "2026-12-09",
+    "event": "eSafety issues first infringement notice under Social Media Minimum Age powers",
+    "category": "enforcement",
+    "significance": "First SMMA enforcement",
+    "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+  },
+  {
+    "date": "2026-12-10",
+    "event": "Wave of attacks on at least 14-15 Australian companies (Woolworths, Australia Post, Bunnings, Monash IVF; NAB DDoS); government crisis meetings",
+    "category": "operations",
+    "significance": "Largest concurrent incident wave; AI-tool use suspected, unattributed",
+    "source": "https://www.theguardian.com/technology/2026/dec/10/australia-cyber-attack-woolworths-auspost-explained"
+  },
+  {
+    "date": "2026-12-10",
+    "event": "Privacy Act automated-decision transparency obligations commence; Children's Online Privacy Code due for registration",
+    "category": "law",
+    "significance": "Tranche 1 final commencement",
+    "source": "https://www.whitecase.com/insight-alert/technology-and-data-australia-2026-review"
+  }
+]

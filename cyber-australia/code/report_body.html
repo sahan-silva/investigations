@@ -1,0 +1,188 @@
+<header class="top">
+<div class="eyebrow">Open-source threat assessment · compiled 10 December 2026</div>
+<h1>Cyber attacks on Australia: who is behind them and what happens to the data</h1>
+<p class="lede">A defensive assessment of incidents from 2022 to December 2026, built only from public sources. It separates what governments and credible researchers have stated from what is inferred, models ten scenarios for the year ahead, and ends with actions for authorities and defenders.</p>
+<nav aria-label="Sections"><a href="#bottom-line">Bottom line</a><a href="#trend">Trend</a><a href="#incidents">Incidents</a><a href="#actors">Who is behind it</a><a href="#wave">December 2026 wave</a><a href="#misuse">Data misuse</a><a href="#scenarios">Scenarios</a><a href="#ai">AI</a><a href="#defence">AI for defence</a><a href="#causes">Root causes</a><a href="#response">Response</a><a href="#actions">Actions</a><a href="#limits">Limits and checks</a></nav>
+</header>
+<main>
+
+<section id="bottom-line">
+<h2>Bottom line</h2>
+<div class="tiles">{{tiles}}</div>
+<ul class="judge">
+<li><p><b>Most attacks on Australians are criminal and most are never publicly attributed.</b> Of {{n_inc}} catalogued incidents, {{n_unattr}} have no named actor, {{n_self}} rest only on the criminals' own claims, {{n_res}} on researchers, and {{n_gov}} on government attribution or charges. The one major breach formally pinned on a named offender is Medibank.</p><span class="conf hi">High confidence</span></li>
+<li><p><b>The highest-consequence threat is quiet state access to critical infrastructure, not data theft.</b> ASIO said in June 2026 that a state actor had compromised an Australian critical infrastructure provider in what it assessed as preparation for sabotage. ASIO did not name the state. Reading it as China is an inference from earlier statements, not a public fact.</p><span class="conf md">Medium confidence</span></li>
+<li><p><b>The same basic weaknesses keep opening the door.</b> Missing multi-factor authentication, exposed services with no login, data kept for too long, outsourced contact centres and one login that can export everything recur from Optus in 2022 to Qantas in 2025 and Origin in 2026.</p><span class="conf hi">High confidence</span></li>
+<li><p><b>Proven harm from stolen data is concentrated in scams, account takeover and tax fraud.</b> Losses tied to a specific breach are rarely proven. No national measure links breaches to later losses, which is the biggest evidence gap in this field.</p><span class="conf hi">High confidence</span></li>
+<li><p><b>AI moved from research into real attacks during 2025 and 2026.</b> ASD calls it the defining force in the threat landscape. The bottleneck has shifted from finding flaws to patching them fast enough. Australia's own wake-up call was a research agent that got into a Services Australia portal and went undetected locally.</p><span class="conf md">Medium confidence</span></li>
+<li><p><b>Enforcement is slow and light next to the harm.</b> Cyber-specific court penalties total about A$10 million since 2022. The regulator cases against Optus and Medibank are unresolved four years on, and only 22% of Commonwealth entities meet their own mandated baseline.</p><span class="conf hi">High confidence</span></li>
+<li><p><b>AI can tip the balance to defenders, but only if Australia gets fast at fixing, not just finding.</b> AI now finds flaws in bulk, yet the time to fix them has not moved in a decade. Australia's edge is to become the fastest country at absorbing fixes and to give its defenders early access to the strongest models. <a href="#defence">See the eight moves.</a></p><span class="conf md">Medium confidence</span></li>
+<li><p><b>The December 2026 wave is unattributed. Our leading explanation is several unrelated criminal actors (about 50%), then a shared criminal enabler such as one tool or credential source (about 33%).</b> A state-directed campaign is possible but unlikely on current evidence (about 7%).</p><span class="conf lo">Low confidence</span></li>
+</ul>
+<div class="callout"><p><b>How to read this report.</b> Facts carry a source link. Attribution carries a grade showing who made it. Likelihoods and probabilities are analyst judgements and are labelled as such. Several late-2026 items rest on press reports only; the section on limits lists what to verify before relying on them.</p></div>
+</section>
+
+<section id="trend">
+<h2>The trend in official numbers</h2>
+<p>Three official series point the same way. ASD is responding to more incidents, large breaches are becoming more common, and scam losses have started rising again after two years of decline. Reports of cybercrime by the public have fallen slightly since 2022-23, so the growth is in severity and scale more than raw counts.</p>
+{{c_asd}}
+{{c_oaic}}
+<p>Health has been the top-reporting sector in every OAIC period. Malicious or criminal attacks cause between 55% and 70% of notified breaches. In January to June 2026 eleven breaches each affected more than one million people, against four in the previous half-year.</p>
+{{c_scam}}
+{{c_cost}}
+<h3>Ransomware volume</h3>
+<p>ASD's ransomware caseload is flat at about 140 a year, while public leak-site listings of Australian victims rose about 23% in 2026. The two are different measures. Leak sites are run by the attackers, list only victims who did not pay, and trackers disagree by 15 to 25% for the same year.</p>
+{{rv}}
+</section>
+
+<section id="incidents">
+<h2>Major incidents, 2022 to 2026</h2>
+{{timeline}}
+{{c_sector}}
+<h3>Incident catalogue</h3>
+<p>Filter by sector. Entry methods are described only as publicly reported. "n/p" means the number of people affected was not published.</p>
+<div class="filters" role="group" aria-label="Filter incidents by sector"><button type="button" data-f="all" aria-pressed="true">All sectors</button>{{sectors_btn}}</div>
+<p class="note" id="inc-count">{{n_inc}} incidents shown</p>
+<div class="scroll" style="max-height:640px;overflow-y:auto"><table id="inc" class="wide"><thead><tr><th>When</th><th>Organisation</th><th>Type</th><th>People</th><th>Reported entry method</th><th>Actor and basis</th><th>Outcome</th><th>Sources</th></tr></thead><tbody>{{inc_rows}}</tbody></table></div>
+</section>
+
+<section id="actors">
+<h2>Who is behind the attacks</h2>
+<p>The matrix shows which kinds of actor have been publicly tied to which sectors. A higher number means firmer public evidence, not more activity. State espionage is built to stay hidden, so the public record understates it.</p>
+<figure><figcaption>Actor types against sectors, by strength of public evidence</figcaption>{{matrix}}<p class="note">Analyst assessment built from the research notes. Hover or tap a cell for the basis. A blank cell means no public evidence was found.</p></figure>
+
+<h3>State-linked activity and the attribution record</h3>
+<p>Australia has formally attributed activity to China's Ministry of State Security twice: the 2021 Microsoft Exchange exploitation, and the July 2024 advisory on APT40, which said the group had repeatedly targeted Australian networks. In November 2025 the ASIO Director-General named Salt Typhoon and Volt Typhoon and said Australian telecommunications and critical infrastructure were being probed. No public source confirms that Salt Typhoon got inside an Australian carrier.</p>
+<p>The grades below show who made each attribution. {{grades}}</p>
+{{attr}}
+<h3>Likely state motives and what stolen data is worth to them</h3>
+<div class="cols3">
+<div class="card"><h4>Espionage and counter-intelligence</h4><p>Government, defence, AUKUS and research networks are the direct targets. Bulk personal data such as travel, health and telecommunications records helps identify, track and approach people of interest. Assessed, with no public Australian case of bulk commercial data being used this way.</p></div>
+<div class="card"><h4>Pre-positioning for disruption</h4><p>Access to energy, water, transport and telecommunications is held in reserve for a crisis. The stolen items that matter are operator credentials and network knowledge, not customer records. Documented by ASIO in 2026 without a named sponsor.</p></div>
+<div class="card"><h4>Revenue and sanctions evasion</h4><p>North Korea-linked actors place remote IT workers in companies and steal cryptocurrency. Australia sanctioned people and entities for this in November 2025 and October 2026.</p></div>
+</div>
+<h3>Australian cyber sanctions</h3>
+<p>All five uses of the cyber sanctions framework target Russia-based criminals or the hosting firms that shelter them. None targets a state body, and the framework has not been used against China-linked actors.</p>
+{{sanc}}
+<h3>Criminal groups, enablers and hacktivists</h3>
+<p>In 2026 Qilin and The Gentlemen made the most public claims against Australian victims. Phone-based social engineering of help desks and stolen credentials are the common entry routes. Hacktivist activity is mostly short denial-of-service attacks; ASD warns that pro-Russia groups are reaching industrial control systems through exposed remote access.</p>
+{{crim}}
+</section>
+
+<section id="wave">
+<h2>The December 2026 wave: four explanations tested</h2>
+<p>More than 25 incidents were disclosed in about ten days, including Woolworths (about 14 million records), Australia Post (about 5 million customers and 335,000 staff), Monash IVF and other health providers, Bunnings, and a denial-of-service attack on NAB. No government attribution exists. The percentages are analyst judgements and sum to 100.</p>
+{{hyp}}
+</section>
+
+<section id="misuse">
+<h2>How stolen data gets misused</h2>
+<p>This table follows the data after the breach. It is written for fraud teams, regulators and victim services, and stays at the level of harm pathways and detection points.</p>
+{{misuse}}
+<h3>How exposed is a typical adult?</h3>
+<p>A simple overlap model treats nine large breaches as independent draws across about 21.3 million adults. Even after cutting every breach figure in half, most adults sit in at least one large breach and about half sit in two or more. Criminals can join those datasets, so the practical exposure is greater than any single breach suggests.</p>
+{{expo}}
+<p class="note">Assessment, not measurement. Published breach figures count records or accounts, include former customers and some non-residents, and are not independent of each other. The discount cases test that. Code and inputs are in <a href="{{repo}}code/exposure_model.py">exposure_model.py</a>.</p>
+<h3>Feared against proven</h3>
+<div class="cols3">
+<div class="card"><h4>Proven</h4><ul><li>Tax and myGov fraud above A$557m in 2021 to 2023</li><li>Super accounts drained in April 2025 (A$500,000 from four members)</li><li>Blackmail texts to Optus customers</li><li>Medibank health records published</li><li>Fake emails using stolen university data</li><li>Unauthorised mobile number transfers</li></ul></div>
+<div class="card"><h4>Documented exposure, no proven loss yet</h4><ul><li>Latitude licence numbers (7.9m)</li><li>MediSecure prescriptions (12.9m people)</li><li>Genea patient records</li><li>Qantas frequent flyer data</li><li>Woolworths and Australia Post data, too recent to assess</li></ul></div>
+<div class="card"><h4>Feared, little or no public evidence</h4><ul><li>Widespread extortion of individual Medibank patients</li><li>Discrimination by employers or insurers</li><li>Voice-clone losses at scale in Australia</li><li>Foreign intelligence use of commercial breach data</li></ul></div>
+</div>
+</section>
+
+<section id="scenarios">
+<h2>Scenarios for the next 12 months</h2>
+<p>Each scenario joins a documented precedent, an actor with a shown motive, and data or access known to exist. Likelihoods are judgements. The purpose is to rank attention and to name the early indicators that would confirm or kill each one.</p>
+{{risk}}
+{{scen}}
+</section>
+
+<section id="ai">
+<h2>How AI is changing the threat</h2>
+<p>The table separates what has been seen in real attacks from what exists only in research and what is projected. Most of the evidence comes from AI vendors' own reporting, which may undercount actors using self-hosted models.</p>
+{{ai}}
+<h3>Three paths to 2029</h3>
+<div class="cols3">
+<div class="card"><h4>Baseline, about 50 to 55%</h4><p>AI amplifies existing attacks without transforming them. More phishing, faster exploitation, more scams. Watch: national scam losses, time from disclosure to exploitation.</p></div>
+<div class="card"><h4>Accelerated, about 25 to 30%</h4><p>Top-tier offensive capability spreads through leaks or open-weight models and attackers outrun patching. Watch: monthly zero-day counts, the lag of open-weight models behind frontier ones.</p></div>
+<div class="card"><h4>Defender advantage, about 20%</h4><p>Automated finding and patching closes flaws faster than attackers can use them. Watch: the share of disclosed flaws that are patched, adoption of automated patching by vendors.</p></div>
+</div>
+<p class="note">Probabilities are the AI research stream's judgement. Post-quantum note: ASD says to stop using traditional public-key cryptography by the end of 2030 or sooner, so encrypted data stolen today may be readable later.</p>
+</section>
+
+<section id="defence">
+<h2>How Australia can lead with AI on the defender's side</h2>
+<p><b>The short answer.</b> Australia will not out-build the United States or China on frontier models, and it does not need to. The research below shows that finding weaknesses has become cheap and plentiful, while fixing them is still slow. The country that wins is the one that absorbs fixes fastest, gets its defenders the best models before attackers have equivalents, and measures the result in public. Australia is small, has one national cyber agency, a single machine-to-machine sharing platform and a strategy cycle that is open right now. That makes it well placed to be the fastest adopter.</p>
+<div class="cols3">
+<div class="card"><h4>1. Fix faster than attackers can exploit</h4><p>AI-found flaw reports ran at 2.3 times the 2025 level in 2026, but the median time to fix stayed at 96 to 119 days. Speed of patching is the national measure that matters most.</p></div>
+<div class="card"><h4>2. Give defenders a head start</h4><p>Open-weight models reach frontier scores about 8 months later. That window is the defender's advantage, and it only exists for organisations inside the restricted defensive programs.</p></div>
+<div class="card"><h4>3. Prove it before trusting it</h4><p>Common AI triage designs missed at least 40% of real attacks in one study, and defensive agents can be steered by text planted in logs. Test on Australian data before buying.</p></div>
+</div>
+<h3>What the evidence shows</h3>
+<p>Each row is graded by how far it has got: in use, limited preview with vendor-reported results, or research only. Most of the strong numbers are vendor self-reports or preprints that are not yet peer reviewed.</p>
+{{dai_ev}}
+{{dai_triage}}
+<h3>Eight moves, mapped to the gaps this report found</h3>
+<p>These are proposals, not existing government programs. Each one ties to a recurring root cause or a scenario from the sections above. Four can start now. The others need a pilot or a change in law first.</p>
+{{dai_moves}}
+<h4>Which moves help against which scenario</h4>
+{{dai_matrix}}
+<h3>What AI will not fix</h3>
+<div class="callout"><p>ASD's own guidance says to get the fundamentals right first, and that finding weaknesses does not by itself make anything safer. The breaches in this report were mostly opened by gaps that need a decision, not a model:</p><ul>{{dai_notfixed}}</ul><p>AI layered over these gaps speeds up the paperwork, not the protection. ASD also says any action an AI takes on its own should be narrowly scoped, approved in advance and reversible.</p></div>
+<h3>A scorecard to know whether it is working</h3>
+<p>Leading means being able to show the numbers. "Now" values come from this report's sources. Targets are our judgement of what is ambitious but reachable, not official goals.</p>
+{{dai_score}}
+<div class="cols3">
+<div class="card"><h4>Key assumptions</h4><ul><li>Model developers will admit Australian agencies and operators to restricted defensive programs. Australia is not named among partner countries so far.</li><li>The gap between frontier and open-weight models stays at months, not weeks.</li><li>Results from vendor programs and research datasets carry over to Australian networks.</li><li>Agencies can absorb a much higher volume of fixes if AI does the testing.</li></ul></div>
+<div class="card"><h4>Where this is guessing</h4><ul><li>The eight moves, their owners and timing.</li><li>Every scorecard target.</li><li>Whether decoys cost AI attackers more than they cost defenders; only the defender's side has been measured.</li><li>Whether a shared triage service would work for councils and clinics at an affordable cost.</li></ul></div>
+<div class="card"><h4>Verify before relying on it</h4><ul><li>Whether any Australian organisation is already in a restricted defensive AI program; absence from public lists is not proof.</li><li>The vendor figures (10,000 flaws, 88.45% benchmark score) against independent evaluation.</li><li>The arXiv results once peer reviewed; three of the papers are weeks old.</li><li>The number of partners on ASD's sharing platform (450 or more than 550 by source).</li><li>Whether Horizon 2 funding can be directed to these moves; no action there funds defensive AI by name.</li></ul></div>
+</div>
+<p class="note">Sources and reasoning: <a href="{{repo}}research/08-defensive-ai-strategy.md">research note 08</a> and <a href="{{repo}}data/defensive_ai.json">defensive_ai.json</a>.</p>
+</section>
+
+<section id="causes">
+<h2>Root causes that keep recurring</h2>
+{{roots}}
+</section>
+
+<section id="response">
+<h2>How the response is going</h2>
+<p>The legal framework has grown quickly since 2022. Outcomes lag. The table lists the main steps, most recent first.</p>
+{{pol}}
+</section>
+
+<section id="actions">
+<h2>Priority actions</h2>
+<div class="cols3">
+<div class="card"><h4>Federal authorities and regulators</h4><ol><li>Make data minimisation and retention limits enforceable, and move to verifying identity without storing documents.</li><li>Replace Essential Eight self-assessment with independent assessment, and set a date for authentication on every public service.</li><li>State that a supplier's certification is not enough to show reasonable steps, and regulate outsourced contact centres and software-as-a-service settings.</li><li>Ban ransom payments by government and nationally significant systems, and raise the A$19,800 penalty for not reporting.</li><li>Build a breach-to-harm dataset that links notified breaches to later scam, fraud and identity reports.</li><li>Publish Cyber Incident Review Board findings and give the OAIC faster infringement powers.</li><li>Bring superannuation inside the Scams Prevention Framework.</li></ol></div>
+<div class="card"><h4>Critical infrastructure operators</h4><ol><li>Hunt for dormant access that uses built-in tools, and reset operator credentials.</li><li>Rehearse manual operation and recovery without the corporate network.</li><li>Close exposed remote access to control systems.</li><li>Patch internet-facing systems at every severity within 48 hours, as ASD now advises.</li><li>Report probing to ASD even when nothing was breached.</li></ol></div>
+<div class="card"><h4>Health, finance and super</h4><ol><li>Require phishing-resistant sign-in for staff, vendors and members, and hold large withdrawals after contact details change.</li><li>Limit how much one login can view or export, and alert on bulk export.</li><li>Verify callers before any help-desk reset.</li><li>Delete records of former patients and customers on a schedule.</li><li>Prepare an injunction, takedown and patient-support plan before an extortion attempt.</li></ol></div>
+<div class="card"><h4>Small and medium business</h4><ol><li>Turn on multi-factor sign-in for email, banking and accounting.</li><li>Call back on a known number before changing any payee details.</li><li>Keep an offline backup and test restoring it.</li><li>Ask IT providers how they would tell you about a breach within 24 hours.</li></ol></div>
+<div class="card"><h4>Individuals</h4><ol><li>Use passkeys or an authenticator app for myGov, banking, super and email.</li><li>Stop reusing passwords; a password manager makes this practical.</li><li>Treat any message that knows your details as possibly built from breach data, and contact the organisation through its app or known number.</li><li>Agree a family safe word for urgent money requests.</li><li>After a breach notice, replace exposed documents and watch credit, super and tax accounts.</li></ol></div>
+</div>
+</section>
+
+<section id="limits">
+<h2>Limits, assumptions and what to verify</h2>
+<div class="cols3">
+<div class="card"><h4>Key assumptions</h4><ul><li>Public reporting is a fair sample of criminal activity. It is a poor sample of state activity, which is designed to stay hidden.</li><li>Criminal self-claims are treated as claims, not facts.</li><li>The 2026 incident count is higher partly because recent small incidents are easier to find.</li><li>Scenario likelihoods and the wave probabilities are judgement, not statistics.</li><li>The exposure model assumes breaches are independent.</li></ul></div>
+<div class="card"><h4>Where this is guessing</h4><ul><li>Which state was behind the 2026 critical infrastructure compromise.</li><li>Whether one actor or tool links the December 2026 incidents.</li><li>How much scam loss is driven by breached data.</li><li>Foreign intelligence use of commercial breach data.</li><li>AI trajectory probabilities.</li></ul></div>
+<div class="card"><h4>Verify before relying on it</h4><ul><li>December 2026 figures for Woolworths, Australia Post, Bunnings and the health campaign; they are days old and still moving.</li><li>Eight minor 2026 incidents that rest on secondary sources only.</li><li>OAIC July to December 2025 total (670, 662 or 673 by source).</li><li>Headline ASD numbers against the report PDF; they were read through automated text extraction.</li><li>A claimed A$250m Medibank class action settlement appears only on a low-reliability blog and is contradicted by reports that the trial is still listed. Treat as false until confirmed.</li><li>Whether ASD co-signed the October 2026 advisory on Integrity Technology Group-enabled actors.</li><li>The date of the Services Australia portal incident (18 June or 18 July by source).</li></ul></div>
+</div>
+<h3>Method and sources</h3>
+<p>Seven research streams ran in parallel, covering incidents, official statistics, state-linked actors, criminal groups and hacktivists, data misuse, AI-enabled threats, and policy response. Each wrote a cited research note and a data file. The search tool's daily allowance ran out partway through, so some later checks used a second search tool and fewer sources than planned. Headline 2026 claims were then spot-checked against independent search results. Every chart and table here is generated from the data files.</p>
+<ul>
+<li><a href="{{repo}}research/01-incident-catalogue.md">01 Incident catalogue</a></li>
+<li><a href="{{repo}}research/02-official-statistics.md">02 Official statistics</a></li>
+<li><a href="{{repo}}research/03-state-linked-actors.md">03 State-linked actors</a></li>
+<li><a href="{{repo}}research/04-ransomware-extortion-hacktivism.md">04 Ransomware, extortion and hacktivism</a></li>
+<li><a href="{{repo}}research/05-data-misuse-and-fraud.md">05 Data misuse and fraud</a></li>
+<li><a href="{{repo}}research/06-ai-enabled-threats.md">06 AI-enabled threats</a></li>
+<li><a href="{{repo}}research/07-policy-response-and-defences.md">07 Policy response and defences</a></li>
+<li><a href="{{repo}}research/08-defensive-ai-strategy.md">08 Defensive AI strategy (added 10 December 2026, written by the orchestrator without a separate research stream)</a></li>
+</ul>
+<p class="note">The research note links work once the files are merged into the repository's main branch. Primary sources used most: ASD Annual Cyber Threat Reports and advisories, OAIC Notifiable Data Breaches reports, National Anti-Scam Centre reports, ASIO threat assessments, DFAT sanctions notices, Australian Institute of Criminology surveys, court and regulator releases, vendor threat reports and arXiv papers.</p>
+<footer>This report describes threats at the level needed for defence. It contains no exploitation detail. It is not legal advice and is not an official government product.</footer>
+</section>
+</main>

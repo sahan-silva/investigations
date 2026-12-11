@@ -1,0 +1,70 @@
+{
+ "adults": 21300000,
+ "breaches": [
+  {
+   "name": "Optus 2022",
+   "people": 9500000
+  },
+  {
+   "name": "Medibank 2022",
+   "people": 9700000
+  },
+  {
+   "name": "Latitude 2023",
+   "people": 7900000
+  },
+  {
+   "name": "MediSecure 2024",
+   "people": 12900000
+  },
+  {
+   "name": "Qantas 2025",
+   "people": 5700000
+  },
+  {
+   "name": "Woolworths 2026",
+   "people": 14000000
+  },
+  {
+   "name": "Australia Post 2026",
+   "people": 5000000
+  },
+  {
+   "name": "MyDeal 2022",
+   "people": 2200000
+  },
+  {
+   "name": "Quest 2026",
+   "people": 1900000
+  }
+ ],
+ "cases": [
+  {
+   "case": "Face value",
+   "discount": 1.0,
+   "mean_breaches": 3.23,
+   "p_at_least_1": 0.988,
+   "p_at_least_2": 0.911,
+   "p_at_least_3": 0.705,
+   "p_at_least_4": 0.41
+  },
+  {
+   "case": "30% discount for duplicates, closed accounts, non-residents",
+   "discount": 0.7,
+   "mean_breaches": 2.26,
+   "p_at_least_1": 0.936,
+   "p_at_least_2": 0.718,
+   "p_at_least_3": 0.403,
+   "p_at_least_4": 0.156
+  },
+  {
+   "case": "50% discount",
+   "discount": 0.5,
+   "mean_breaches": 1.62,
+   "p_at_least_1": 0.842,
+   "p_at_least_2": 0.505,
+   "p_at_least_3": 0.204,
+   "p_at_least_4": 0.054
+  }
+ ]
+}
